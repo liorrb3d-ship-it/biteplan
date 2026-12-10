@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Rubik", "Assistant", "Heebo", system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-slate-50);
+  direction: rtl;
+}
+
+/* No sideways panning on phones (e.g. while a dragged card passes the screen edge). */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Comfortable touch targets on phones and tablets. */
+@media (pointer: coarse) {
+  button,
+  select,
+  input:not([type='checkbox'], [type='radio']) {
+    min-height: 2.25rem;
+  }
+  button:has(> svg:only-child) {
+    min-width: 2.25rem;
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
