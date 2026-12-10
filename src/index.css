@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* Dark mode follows the "dark" class on <html> (set from the toggle or the system setting). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Rubik", "Assistant", "Heebo", system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-slate-50);
+  direction: rtl;
+  color-scheme: light;
+}
+
+html.dark {
+  background: var(--color-slate-950);
+  color-scheme: dark;
+}
+
+/* No sideways panning on phones (e.g. while a dragged card passes the screen edge). */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Comfortable touch targets on phones and tablets (base layer, so explicit min-h-* utilities still win). */
+@layer base {
+@media (pointer: coarse) {
+  button,
+  select,
+  input:not([type='checkbox'], [type='radio']) {
+    min-height: 2.25rem;
+  }
+  button:has(> svg:only-child) {
+    min-width: 2.25rem;
+  }
+}
+}
+
+@media (pointer: coarse) {
+  input[type='checkbox'],
+  input[type='radio'] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}

@@ -1,0 +1,1992 @@
+[
+  {
+    "id": "oat-banana-porridge",
+    "title": "דייסת שיבולת שועל עם בננה וסילאן",
+    "icon": "🥣",
+    "meals": [
+      "breakfast"
+    ],
+    "prepTimeMinutes": 10,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "oats",
+        "amount": 60
+      },
+      {
+        "ingredientId": "lactose-free-milk",
+        "amount": 240
+      },
+      {
+        "ingredientId": "banana",
+        "amount": 118
+      },
+      {
+        "ingredientId": "silan",
+        "amount": 10
+      }
+    ],
+    "steps": [
+      "מביאים את החלב לרתיחה עדינה ומוסיפים את שיבולת השועל.",
+      "מבשלים 4-5 דקות תוך ערבוב עד שמסמיך.",
+      "מגישים עם בננה פרוסה ומזלפים סילאן."
+    ],
+    "tags": [
+      "lactose-free",
+      "stomach-friendly"
+    ],
+    "nutrition": {
+      "calories": 481,
+      "protein": 17.2,
+      "carbs": 86.3,
+      "fat": 9.1,
+      "fiber": 9.3
+    },
+    "source": "local"
+  },
+  {
+    "id": "veggie-omelette-spelt",
+    "title": "חביתת ירקות עם לחם כוסמין",
+    "icon": "🍳",
+    "meals": [
+      "breakfast",
+      "dinner"
+    ],
+    "prepTimeMinutes": 12,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "eggs",
+        "amount": 150
+      },
+      {
+        "ingredientId": "red-pepper",
+        "amount": 60
+      },
+      {
+        "ingredientId": "tomato",
+        "amount": 60
+      },
+      {
+        "ingredientId": "olive-oil",
+        "amount": 5
+      },
+      {
+        "ingredientId": "spelt-bread",
+        "amount": 60
+      }
+    ],
+    "steps": [
+      "קוצצים גמבה ועגבניה דק.",
+      "טורפים 3 ביצים עם קורט מלח ומוסיפים את הירקות.",
+      "מטגנים במחבת עם שמן זית 3-4 דקות מכל צד.",
+      "מגישים עם 2 פרוסות לחם כוסמין."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 436,
+      "protein": 26.3,
+      "carbs": 32.1,
+      "fat": 21.1,
+      "fiber": 5.6
+    },
+    "source": "local"
+  },
+  {
+    "id": "protein-yogurt-bowl",
+    "title": "קערת יוגורט חלבון עם שיבולת שועל ותמרים",
+    "icon": "🥣",
+    "meals": [
+      "breakfast"
+    ],
+    "prepTimeMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "protein-yogurt",
+        "amount": 200
+      },
+      {
+        "ingredientId": "oats",
+        "amount": 30
+      },
+      {
+        "ingredientId": "banana",
+        "amount": 60
+      },
+      {
+        "ingredientId": "dates",
+        "amount": 24
+      }
+    ],
+    "steps": [
+      "מעבירים את היוגורט לקערה.",
+      "מפזרים שיבולת שועל, חצי בננה פרוסה ותמר קצוץ."
+    ],
+    "tags": [
+      "lactose-free",
+      "stomach-friendly"
+    ],
+    "nutrition": {
+      "calories": 357,
+      "protein": 25.1,
+      "carbs": 63,
+      "fat": 2.6,
+      "fiber": 6.2
+    },
+    "source": "local"
+  },
+  {
+    "id": "banana-pb-shake",
+    "title": "שייק בננה וחמאת בוטנים",
+    "icon": "🥤",
+    "meals": [
+      "breakfast"
+    ],
+    "prepTimeMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "lactose-free-milk",
+        "amount": 300
+      },
+      {
+        "ingredientId": "banana",
+        "amount": 118
+      },
+      {
+        "ingredientId": "oats",
+        "amount": 30
+      },
+      {
+        "ingredientId": "peanut-butter",
+        "amount": 16
+      },
+      {
+        "ingredientId": "dates",
+        "amount": 24
+      }
+    ],
+    "steps": [
+      "מכניסים את כל המצרכים לבלנדר.",
+      "טוחנים כדקה עד שהשייק חלק ומגישים מיד."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 529,
+      "protein": 19.6,
+      "carbs": 82.8,
+      "fat": 16.5,
+      "fiber": 8.7
+    },
+    "source": "local"
+  },
+  {
+    "id": "tuna-rice-bowl",
+    "title": "קערת אורז, טונה וירקות",
+    "icon": "🍚",
+    "meals": [
+      "dinner"
+    ],
+    "prepTimeMinutes": 25,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "white-rice",
+        "amount": 200
+      },
+      {
+        "ingredientId": "tuna",
+        "amount": 112
+      },
+      {
+        "ingredientId": "carrot",
+        "amount": 61
+      },
+      {
+        "ingredientId": "red-pepper",
+        "amount": 60
+      }
+    ],
+    "steps": [
+      "מבשלים אורז (או משתמשים באורז מבושל מוכן).",
+      "מגררים גזר וחותכים גמבה לרצועות.",
+      "מסדרים בקערה אורז, טונה מסוננת וירקות."
+    ],
+    "tags": [
+      "lactose-free",
+      "stomach-friendly"
+    ],
+    "nutrition": {
+      "calories": 434,
+      "protein": 35.1,
+      "carbs": 65.9,
+      "fat": 1.8,
+      "fiber": 3.8
+    },
+    "source": "local"
+  },
+  {
+    "id": "tuna-tahini-pita",
+    "title": "פיתה טונה עם טחינה וירקות",
+    "icon": "🥙",
+    "meals": [
+      "dinner"
+    ],
+    "prepTimeMinutes": 10,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "pita",
+        "amount": 90
+      },
+      {
+        "ingredientId": "tuna",
+        "amount": 112
+      },
+      {
+        "ingredientId": "tahini",
+        "amount": 15
+      },
+      {
+        "ingredientId": "tomato",
+        "amount": 60
+      },
+      {
+        "ingredientId": "red-pepper",
+        "amount": 40
+      }
+    ],
+    "steps": [
+      "מערבבים טחינה גולמית עם מעט מים ולימון עד שמתבהרת.",
+      "קוצצים עגבניה וגמבה.",
+      "ממלאים פיתה בטונה, ירקות וטחינה."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 490,
+      "protein": 40.3,
+      "carbs": 58,
+      "fat": 10.3,
+      "fiber": 4.9
+    },
+    "source": "local"
+  },
+  {
+    "id": "chickpea-tuna-salad",
+    "title": "סלט גרגירי חומוס וטונה",
+    "icon": "🥗",
+    "meals": [
+      "dinner"
+    ],
+    "prepTimeMinutes": 10,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "chickpeas-cooked",
+        "amount": 150
+      },
+      {
+        "ingredientId": "tuna",
+        "amount": 112
+      },
+      {
+        "ingredientId": "tomato",
+        "amount": 120
+      },
+      {
+        "ingredientId": "red-pepper",
+        "amount": 60
+      },
+      {
+        "ingredientId": "olive-oil",
+        "amount": 7
+      }
+    ],
+    "steps": [
+      "קוצצים עגבניה וגמבה לקוביות.",
+      "מערבבים עם גרגירי חומוס וטונה מסוננת.",
+      "מתבלים בשמן זית, מלח ולימון."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 479,
+      "protein": 43.7,
+      "carbs": 49.4,
+      "fat": 12.2,
+      "fiber": 14.1
+    },
+    "source": "local"
+  },
+  {
+    "id": "rice-red-beans",
+    "title": "אורז עם שעועית אדומה ברוטב עגבניות",
+    "icon": "🍛",
+    "meals": [
+      "lunch"
+    ],
+    "prepTimeMinutes": 30,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "kidney-beans-cooked",
+        "amount": 177
+      },
+      {
+        "ingredientId": "white-rice",
+        "amount": 158
+      },
+      {
+        "ingredientId": "tomato",
+        "amount": 123
+      },
+      {
+        "ingredientId": "olive-oil",
+        "amount": 7
+      }
+    ],
+    "steps": [
+      "מבשלים אורז.",
+      "מאדים עגבניה קצוצה בשמן זית 5 דקות.",
+      "מוסיפים שעועית אדומה מבושלת ומבשלים עוד 10 דקות.",
+      "מגישים על האורז."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 514,
+      "protein": 20.8,
+      "carbs": 89.8,
+      "fat": 8.6,
+      "fiber": 13.4
+    },
+    "source": "local"
+  },
+  {
+    "id": "baked-salmon-rice",
+    "title": "סלמון בתנור עם אורז וברוקולי",
+    "icon": "🐟",
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "prepTimeMinutes": 30,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "salmon",
+        "amount": 150
+      },
+      {
+        "ingredientId": "white-rice",
+        "amount": 158
+      },
+      {
+        "ingredientId": "broccoli",
+        "amount": 91
+      },
+      {
+        "ingredientId": "olive-oil",
+        "amount": 5
+      }
+    ],
+    "steps": [
+      "מחממים תנור ל-200 מעלות.",
+      "מניחים סלמון וברוקולי בתבנית, מברישים בשמן זית ומתבלים במלח.",
+      "אופים 15-18 דקות.",
+      "מגישים עם אורז מבושל."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 592,
+      "protein": 37.4,
+      "carbs": 50.6,
+      "fat": 26,
+      "fiber": 3
+    },
+    "source": "local"
+  },
+  {
+    "id": "eggs-green-beans-rice",
+    "title": "שעועית ירוקה מאודה עם ביצים קשות ואורז",
+    "icon": "🥚",
+    "meals": [
+      "dinner"
+    ],
+    "prepTimeMinutes": 20,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "green-beans",
+        "amount": 150
+      },
+      {
+        "ingredientId": "eggs",
+        "amount": 100
+      },
+      {
+        "ingredientId": "white-rice",
+        "amount": 158
+      }
+    ],
+    "steps": [
+      "מבשלים 2 ביצים 9 דקות במים רותחים.",
+      "מאדים שעועית ירוקה 6-7 דקות עד שהיא רכה.",
+      "מגישים עם אורז מבושל וקורט מלח."
+    ],
+    "tags": [
+      "lactose-free",
+      "stomach-friendly"
+    ],
+    "nutrition": {
+      "calories": 395,
+      "protein": 19.6,
+      "carbs": 55.8,
+      "fat": 10.3,
+      "fiber": 4.7
+    },
+    "source": "local"
+  },
+  {
+    "id": "spelt-cheese-toast",
+    "title": "טוסט כוסמין עם גבינה צהובה ועגבניה",
+    "icon": "🥪",
+    "meals": [
+      "dinner",
+      "breakfast"
+    ],
+    "prepTimeMinutes": 8,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "spelt-bread",
+        "amount": 60
+      },
+      {
+        "ingredientId": "yellow-cheese",
+        "amount": 40
+      },
+      {
+        "ingredientId": "tomato",
+        "amount": 60
+      }
+    ],
+    "steps": [
+      "מניחים 2 פרוסות גבינה ופרוסות עגבניה בין 2 פרוסות לחם.",
+      "קולים במכשיר טוסט 4-5 דקות עד שהגבינה נמסה."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 300,
+      "protein": 17.2,
+      "carbs": 27.7,
+      "fat": 12.8,
+      "fiber": 4.3
+    },
+    "source": "local"
+  },
+  {
+    "id": "light-shakshuka",
+    "title": "שקשוקה עם גמבה וחצי פיתה",
+    "icon": "🍳",
+    "meals": [
+      "dinner",
+      "breakfast"
+    ],
+    "prepTimeMinutes": 25,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "tomato",
+        "amount": 246
+      },
+      {
+        "ingredientId": "red-pepper",
+        "amount": 120
+      },
+      {
+        "ingredientId": "olive-oil",
+        "amount": 7
+      },
+      {
+        "ingredientId": "eggs",
+        "amount": 150
+      },
+      {
+        "ingredientId": "pita",
+        "amount": 45
+      }
+    ],
+    "steps": [
+      "מאדים גמבה קצוצה בשמן זית 5 דקות.",
+      "מוסיפים עגבניות קצוצות ומבשלים 10 דקות עד שנוצר רוטב.",
+      "שוברים 3 ביצים לתוך הרוטב, מכסים ומבשלים 5-6 דקות.",
+      "מגישים עם חצי פיתה."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 482,
+      "protein": 26.4,
+      "carbs": 42.9,
+      "fat": 22.7,
+      "fiber": 6.5
+    },
+    "source": "local"
+  },
+  {
+    "id": "dates-almonds",
+    "title": "תמרים ושקדים",
+    "icon": "🌰",
+    "meals": [
+      "snack"
+    ],
+    "prepTimeMinutes": 2,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "dates",
+        "amount": 48
+      },
+      {
+        "ingredientId": "almonds",
+        "amount": 14
+      }
+    ],
+    "steps": [
+      "מגישים 2 תמרים עם חצי חופן שקדים."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 214,
+      "protein": 3.9,
+      "carbs": 39,
+      "fat": 7.1,
+      "fiber": 5
+    },
+    "source": "local"
+  },
+  {
+    "id": "yogurt-banana-silan",
+    "title": "יוגורט חלבון עם בננה וסילאן",
+    "icon": "🍌",
+    "meals": [
+      "snack",
+      "breakfast"
+    ],
+    "prepTimeMinutes": 2,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "protein-yogurt",
+        "amount": 200
+      },
+      {
+        "ingredientId": "banana",
+        "amount": 59
+      },
+      {
+        "ingredientId": "silan",
+        "amount": 10
+      }
+    ],
+    "steps": [
+      "פורסים חצי בננה מעל היוגורט ומזלפים סילאן."
+    ],
+    "tags": [
+      "lactose-free",
+      "stomach-friendly"
+    ],
+    "nutrition": {
+      "calories": 206,
+      "protein": 20.7,
+      "carbs": 31.8,
+      "fat": 0.6,
+      "fiber": 1.6
+    },
+    "source": "local"
+  },
+  {
+    "id": "oat-pb-energy-balls",
+    "title": "כדורי אנרגיה משיבולת שועל וחמאת בוטנים",
+    "icon": "🍪",
+    "meals": [
+      "snack"
+    ],
+    "prepTimeMinutes": 15,
+    "servings": 2,
+    "ingredients": [
+      {
+        "ingredientId": "oats",
+        "amount": 40
+      },
+      {
+        "ingredientId": "peanut-butter",
+        "amount": 32
+      },
+      {
+        "ingredientId": "dates",
+        "amount": 48
+      },
+      {
+        "ingredientId": "silan",
+        "amount": 10
+      }
+    ],
+    "steps": [
+      "קוצצים את התמרים דק.",
+      "לשים יחד עם שיבולת שועל, חמאת בוטנים וסילאן.",
+      "יוצרים 6 כדורים ומקררים 10 דקות לפחות. מנה = 3 כדורים."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 251,
+      "protein": 7.1,
+      "carbs": 38.3,
+      "fat": 9.4,
+      "fiber": 4.6
+    },
+    "source": "local"
+  },
+  {
+    "id": "cottage-egg-spelt",
+    "title": "לחם כוסמין עם קוטג', ביצה קשה ופטרוזיליה",
+    "icon": "🥚",
+    "meals": [
+      "breakfast",
+      "dinner"
+    ],
+    "prepTimeMinutes": 12,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "spelt-bread",
+        "amount": 60
+      },
+      {
+        "ingredientId": "cottage",
+        "amount": 125
+      },
+      {
+        "ingredientId": "eggs",
+        "amount": 50
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": 4
+      }
+    ],
+    "steps": [
+      "מבשלים את הביצה 9 דקות ומקררים במים.",
+      "מורחים קוטג' על פרוסות הלחם.",
+      "מניחים פרוסות ביצה ומפזרים פטרוזיליה קצוצה."
+    ],
+    "tags": [
+      "stomach-friendly"
+    ],
+    "nutrition": {
+      "calories": 339,
+      "protein": 26.5,
+      "carbs": 27.7,
+      "fat": 12.5,
+      "fiber": 3.7
+    },
+    "source": "local"
+  },
+  {
+    "id": "chia-yogurt-pudding",
+    "title": "פודינג צ'יה ויוגורט חלבון עם חמוציות",
+    "icon": "🍮",
+    "meals": [
+      "breakfast"
+    ],
+    "prepTimeMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "protein-yogurt",
+        "amount": 200
+      },
+      {
+        "ingredientId": "chia-seeds",
+        "amount": 15
+      },
+      {
+        "ingredientId": "oats",
+        "amount": 30
+      },
+      {
+        "ingredientId": "dried-cranberries",
+        "amount": 15
+      }
+    ],
+    "steps": [
+      "מערבבים יוגורט, צ'יה ושיבולת שועל.",
+      "מקררים לפחות 20 דקות (או לילה שלם).",
+      "מפזרים חמוציות לפני ההגשה."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 357,
+      "protein": 26.5,
+      "carbs": 50,
+      "fat": 7.1,
+      "fiber": 9
+    },
+    "source": "local"
+  },
+  {
+    "id": "smoked-salmon-toast",
+    "title": "לחם כוסמין עם גבינה לבנה וסלמון מעושן",
+    "icon": "🥯",
+    "meals": [
+      "breakfast",
+      "dinner"
+    ],
+    "prepTimeMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "spelt-bread",
+        "amount": 60
+      },
+      {
+        "ingredientId": "white-cheese",
+        "amount": 60
+      },
+      {
+        "ingredientId": "smoked-salmon",
+        "amount": 50
+      },
+      {
+        "ingredientId": "lemon",
+        "amount": 5
+      }
+    ],
+    "steps": [
+      "מורחים גבינה לבנה על הלחם.",
+      "מניחים פרוסות סלמון מעושן ומזלפים מעט לימון."
+    ],
+    "tags": [],
+    "nutrition": {
+      "calories": 264,
+      "protein": 20.9,
+      "carbs": 27.9,
+      "fat": 6.6,
+      "fiber": 3.6
+    },
+    "source": "local"
+  },
+  {
+    "id": "hard-eggs-spelt-avocado",
+    "title": "ביצים קשות עם לחם כוסמין ואבוקדו",
+    "icon": "🥑",
+    "meals": [
+      "breakfast",
+      "dinner"
+    ],
+    "prepTimeMinutes": 12,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "eggs",
+        "amount": 150
+      },
+      {
+        "ingredientId": "spelt-bread",
+        "amount": 60
+      },
+      {
+        "ingredientId": "avocado",
+        "amount": 50
+      },
+      {
+        "ingredientId": "tomato",
+        "amount": 60
+      }
+    ],
+    "steps": [
+      "מבשלים את הביצים במים רותחים 9-10 דקות ומקררים במים קרים.",
+      "קולים את פרוסות הלחם ומורחים עליהן אבוקדו מעוך.",
+      "מקלפים, פורסים את הביצים ומניחים מעל עם פרוסות עגבניה."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 453,
+      "protein": 26.7,
+      "carbs": 32.8,
+      "fat": 23.3,
+      "fiber": 7.7
+    },
+    "source": "local"
+  },
+  {
+    "id": "herb-omelette-spelt",
+    "title": "חביתת עשבי תיבול עם לחם כוסמין",
+    "icon": "🍳",
+    "meals": [
+      "breakfast",
+      "dinner"
+    ],
+    "prepTimeMinutes": 8,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "eggs",
+        "amount": 150
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": 8
+      },
+      {
+        "ingredientId": "spelt-bread",
+        "amount": 60
+      }
+    ],
+    "steps": [
+      "טורפים את הביצים עם פטרוזיליה קצוצה וקורט מלח.",
+      "מטגנים במחבת נון-סטיק בלי שמן על אש בינונית עד שמתייצב, והופכים.",
+      "מגישים עם פרוסות לחם כוסמין."
+    ],
+    "tags": [
+      "lactose-free",
+      "stomach-friendly"
+    ],
+    "nutrition": {
+      "calories": 365,
+      "protein": 25.4,
+      "carbs": 26.7,
+      "fat": 15.9,
+      "fiber": 3.9
+    },
+    "source": "local"
+  },
+  {
+    "id": "protein-scramble-cheese",
+    "title": "מקושקשת עשירה בחלבון עם גבינה צהובה",
+    "icon": "🍳",
+    "meals": [
+      "breakfast",
+      "dinner"
+    ],
+    "prepTimeMinutes": 8,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "eggs",
+        "amount": 200
+      },
+      {
+        "ingredientId": "yellow-cheese",
+        "amount": 20
+      },
+      {
+        "ingredientId": "spelt-bread",
+        "amount": 60
+      }
+    ],
+    "steps": [
+      "טורפים את הביצים בקערה.",
+      "מבשלים במחבת נון-סטיק על אש נמוכה תוך ערבוב עדין.",
+      "רגע לפני הסוף מוסיפים גבינה צהובה קצוצה ומערבבים עד שנמסה.",
+      "מגישים עם לחם כוסמין."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 504,
+      "protein": 36.7,
+      "carbs": 26.7,
+      "fat": 26.1,
+      "fiber": 3.6
+    },
+    "source": "local"
+  },
+  {
+    "id": "chicken-thigh-buckwheat",
+    "title": "פרגיות בתנור עם כוסמת וגזר גמדי",
+    "icon": "🍗",
+    "meals": [
+      "lunch"
+    ],
+    "prepTimeMinutes": 40,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "chicken-thigh",
+        "amount": 200
+      },
+      {
+        "ingredientId": "buckwheat",
+        "amount": 200
+      },
+      {
+        "ingredientId": "baby-carrots",
+        "amount": 100
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": 5
+      }
+    ],
+    "steps": [
+      "אופים את הפרגיות והגזר בתבנית מכוסה 30 דקות ב-200 מעלות.",
+      "מבשלים כוסמת במים עם קורט מלח כ-15 דקות.",
+      "מגישים עם פטרוזיליה קצוצה."
+    ],
+    "tags": [
+      "lactose-free",
+      "stomach-friendly"
+    ],
+    "nutrition": {
+      "calories": 463,
+      "protein": 47,
+      "carbs": 48.3,
+      "fat": 9.5,
+      "fiber": 8.5
+    },
+    "source": "local"
+  },
+  {
+    "id": "pasta-bolognese",
+    "title": "פסטה בולונז",
+    "icon": "🍝",
+    "meals": [
+      "lunch"
+    ],
+    "prepTimeMinutes": 30,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "pasta",
+        "amount": 220
+      },
+      {
+        "ingredientId": "ground-beef",
+        "amount": 120
+      },
+      {
+        "ingredientId": "tomato-paste",
+        "amount": 30
+      },
+      {
+        "ingredientId": "onion",
+        "amount": 50
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": 6
+      },
+      {
+        "ingredientId": "olive-oil",
+        "amount": 5
+      }
+    ],
+    "steps": [
+      "מטגנים בצל ושום בשמן זית עד שמזהיבים.",
+      "מוסיפים בשר טחון ומפוררים עד שמשחים.",
+      "מוסיפים רסק ו-100 מ\"ל מים, מבשלים 10 דקות ומערבבים עם הפסטה."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 704,
+      "protein": 37.4,
+      "carbs": 80.4,
+      "fat": 25.2,
+      "fiber": 6.1
+    },
+    "source": "local"
+  },
+  {
+    "id": "chicken-potatoes-beans",
+    "title": "פרגיות עם תפוחי אדמה ושעועית ירוקה",
+    "icon": "🍗",
+    "meals": [
+      "lunch"
+    ],
+    "prepTimeMinutes": 45,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "chicken-thigh",
+        "amount": 200
+      },
+      {
+        "ingredientId": "potato",
+        "amount": 250
+      },
+      {
+        "ingredientId": "green-beans",
+        "amount": 100
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": 5
+      }
+    ],
+    "steps": [
+      "מבשלים תפוחי אדמה חתוכים 15 דקות.",
+      "צולים את הפרגיות במחבת בלי שמן, 6 דקות מכל צד.",
+      "מאדים את השעועית 5 דקות ומגישים הכל יחד עם פטרוזיליה."
+    ],
+    "tags": [
+      "lactose-free",
+      "stomach-friendly"
+    ],
+    "nutrition": {
+      "calories": 490,
+      "protein": 45.6,
+      "carbs": 57.3,
+      "fat": 8.6,
+      "fiber": 7.4
+    },
+    "source": "local"
+  },
+  {
+    "id": "eggs-potatoes-green-beans",
+    "title": "ביצים קשות עם תפוחי אדמה ושעועית ירוקה",
+    "icon": "🥔",
+    "meals": [
+      "dinner"
+    ],
+    "prepTimeMinutes": 25,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "eggs",
+        "amount": 100
+      },
+      {
+        "ingredientId": "potato",
+        "amount": 250
+      },
+      {
+        "ingredientId": "green-beans",
+        "amount": 110
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": 4
+      }
+    ],
+    "steps": [
+      "מבשלים את תפוחי האדמה בקוביות 15 דקות עד שמתרככים.",
+      "מבשלים את הביצים 9-10 דקות ומאדים את השעועית.",
+      "מערבבים הכל עם פטרוזיליה קצוצה וקורט מלח."
+    ],
+    "tags": [
+      "lactose-free",
+      "stomach-friendly"
+    ],
+    "nutrition": {
+      "calories": 393,
+      "protein": 19,
+      "carbs": 58.7,
+      "fat": 10,
+      "fiber": 7.6
+    },
+    "source": "local"
+  },
+  {
+    "id": "beef-patties-rice-peas",
+    "title": "קציצות בשר עם אורז ואפונה",
+    "icon": "🍖",
+    "meals": [
+      "lunch"
+    ],
+    "prepTimeMinutes": 35,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "ground-beef",
+        "amount": 150
+      },
+      {
+        "ingredientId": "onion",
+        "amount": 30
+      },
+      {
+        "ingredientId": "eggs",
+        "amount": 50
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": 5
+      },
+      {
+        "ingredientId": "white-rice",
+        "amount": 180
+      },
+      {
+        "ingredientId": "peas",
+        "amount": 80
+      }
+    ],
+    "steps": [
+      "מערבבים בשר, בצל מגורר, ביצה ופטרוזיליה ויוצרים קציצות.",
+      "צולים במחבת 4 דקות מכל צד.",
+      "מגישים עם אורז ואפונה מבושלת."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 704,
+      "protein": 43.8,
+      "carbs": 65.7,
+      "fat": 28,
+      "fiber": 5.8
+    },
+    "source": "local"
+  },
+  {
+    "id": "tuna-pasta-carrot",
+    "title": "פסטה עם טונה וגזר",
+    "icon": "🍝",
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "prepTimeMinutes": 15,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "pasta",
+        "amount": 200
+      },
+      {
+        "ingredientId": "tuna",
+        "amount": 112
+      },
+      {
+        "ingredientId": "carrot",
+        "amount": 60
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": 5
+      }
+    ],
+    "steps": [
+      "מבשלים פסטה לפי ההוראות.",
+      "מגררים גזר דק ומערבבים עם הטונה והפסטה החמה.",
+      "מפזרים פטרוזיליה."
+    ],
+    "tags": [
+      "lactose-free",
+      "stomach-friendly"
+    ],
+    "nutrition": {
+      "calories": 473,
+      "protein": 40.9,
+      "carbs": 67.9,
+      "fat": 2.8,
+      "fiber": 5.5
+    },
+    "source": "local"
+  },
+  {
+    "id": "salmon-potatoes-lemon",
+    "title": "סלמון עם תפוחי אדמה ולימון",
+    "icon": "🐟",
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "prepTimeMinutes": 35,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "salmon",
+        "amount": 150
+      },
+      {
+        "ingredientId": "potato",
+        "amount": 200
+      },
+      {
+        "ingredientId": "lemon",
+        "amount": 10
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": 3
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": 3
+      }
+    ],
+    "steps": [
+      "מניחים סלמון ותפוחי אדמה מבושלים בתבנית.",
+      "מזלפים לימון, מוסיפים שום ופטרוזיליה.",
+      "אופים 15 דקות ב-200 מעלות."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 491,
+      "protein": 34.3,
+      "carbs": 41.9,
+      "fat": 20.3,
+      "fiber": 3.8
+    },
+    "source": "local"
+  },
+  {
+    "id": "fried-eggs-rice-beans",
+    "title": "ביצי עין על אורז עם שעועית ירוקה",
+    "icon": "🍳",
+    "meals": [
+      "dinner"
+    ],
+    "prepTimeMinutes": 15,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "eggs",
+        "amount": 100
+      },
+      {
+        "ingredientId": "white-rice",
+        "amount": 200
+      },
+      {
+        "ingredientId": "green-beans",
+        "amount": 110
+      },
+      {
+        "ingredientId": "olive-oil",
+        "amount": 5
+      }
+    ],
+    "steps": [
+      "מאדים את השעועית הירוקה 6-7 דקות.",
+      "מטגנים שתי ביצי עין בכפית שמן זית.",
+      "מגישים את הביצים מעל אורז חם לצד השעועית."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 481,
+      "protein": 20,
+      "carbs": 64.8,
+      "fat": 15.3,
+      "fiber": 3.8
+    },
+    "source": "local"
+  },
+  {
+    "id": "apple-peanut-butter",
+    "title": "תפוח ירוק עם חמאת בוטנים",
+    "icon": "🍏",
+    "meals": [
+      "snack"
+    ],
+    "prepTimeMinutes": 3,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "green-apple",
+        "amount": 150
+      },
+      {
+        "ingredientId": "peanut-butter",
+        "amount": 16
+      }
+    ],
+    "steps": [
+      "פורסים את התפוח לפלחים ומגישים עם חמאת בוטנים לטבילה."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 181,
+      "protein": 4.6,
+      "carbs": 23.6,
+      "fat": 8.4,
+      "fiber": 5.2
+    },
+    "source": "local"
+  },
+  {
+    "id": "cottage-baby-carrots",
+    "title": "קוטג' עם גזר גמדי",
+    "icon": "🥕",
+    "meals": [
+      "snack"
+    ],
+    "prepTimeMinutes": 2,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "cottage",
+        "amount": 150
+      },
+      {
+        "ingredientId": "baby-carrots",
+        "amount": 80
+      }
+    ],
+    "steps": [
+      "מגישים קוטג' בקערה עם גזר גמדי לטבילה."
+    ],
+    "tags": [
+      "stomach-friendly"
+    ],
+    "nutrition": {
+      "calories": 170,
+      "protein": 17,
+      "carbs": 8.8,
+      "fat": 7.6,
+      "fiber": 2.3
+    },
+    "source": "local"
+  },
+  {
+    "id": "date-chia-balls",
+    "title": "כדורי תמרים, צ'יה וחמוציות",
+    "icon": "🍡",
+    "meals": [
+      "snack"
+    ],
+    "prepTimeMinutes": 15,
+    "servings": 2,
+    "ingredients": [
+      {
+        "ingredientId": "dates",
+        "amount": 72
+      },
+      {
+        "ingredientId": "oats",
+        "amount": 30
+      },
+      {
+        "ingredientId": "chia-seeds",
+        "amount": 10
+      },
+      {
+        "ingredientId": "dried-cranberries",
+        "amount": 10
+      }
+    ],
+    "steps": [
+      "טוחנים תמרים ושיבולת שועל במעבד מזון.",
+      "מוסיפים צ'יה וחמוציות ויוצרים 6 כדורים.",
+      "מקררים חצי שעה. ערכים ל-3 כדורים."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 196,
+      "protein": 3.4,
+      "carbs": 43.4,
+      "fat": 2.7,
+      "fiber": 5.9
+    },
+    "source": "local"
+  },
+  {
+    "id": "chicken-rice-vegetables",
+    "title": "פרגיות עם אורז וירקות מוקפצים",
+    "icon": "🍗",
+    "meals": [
+      "lunch"
+    ],
+    "prepTimeMinutes": 35,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "chicken-thigh",
+        "amount": 200
+      },
+      {
+        "ingredientId": "white-rice",
+        "amount": 200
+      },
+      {
+        "ingredientId": "carrot",
+        "amount": 60
+      },
+      {
+        "ingredientId": "red-pepper",
+        "amount": 60
+      },
+      {
+        "ingredientId": "green-beans",
+        "amount": 80
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": 5
+      }
+    ],
+    "steps": [
+      "צולים את הפרגיות במחבת פסים עם מעט מלח וכורכום, 6-7 דקות לכל צד, ופורסים לרצועות.",
+      "מבשלים את האורז.",
+      "מאדים את הגזר, הגמבה והשעועית הירוקה עם 2-3 כפות מים במחבת עד שהם מתרככים.",
+      "מגישים את הפרגיות על האורז עם הירקות ומפזרים פטרוזיליה."
+    ],
+    "tags": [
+      "lactose-free",
+      "stomach-friendly"
+    ],
+    "nutrition": {
+      "calories": 573,
+      "protein": 47.5,
+      "carbs": 71.7,
+      "fat": 9.3,
+      "fiber": 6.2
+    },
+    "source": "local"
+  },
+  {
+    "id": "meatballs-tomato-potatoes",
+    "title": "קציצות בשר ברוטב עגבניות עם תפוחי אדמה",
+    "icon": "🍲",
+    "meals": [
+      "lunch"
+    ],
+    "prepTimeMinutes": 45,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "ground-beef",
+        "amount": 150
+      },
+      {
+        "ingredientId": "onion",
+        "amount": 40
+      },
+      {
+        "ingredientId": "eggs",
+        "amount": 50
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": 5
+      },
+      {
+        "ingredientId": "tomato-paste",
+        "amount": 32
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": 3
+      },
+      {
+        "ingredientId": "potato",
+        "amount": 250
+      }
+    ],
+    "steps": [
+      "מערבבים את הבשר עם חצי מהבצל מגורר, הביצה, הפטרוזיליה ומלח, ויוצרים קציצות.",
+      "מאדים את שאר הבצל והשום בסיר עם מעט מים, מוסיפים את רסק העגבניות וכוס מים ומביאים לרתיחה.",
+      "מכניסים את הקציצות לרוטב ומבשלים על אש נמוכה 25 דקות.",
+      "מבשלים את תפוחי האדמה במים ומגישים עם הקציצות והרוטב."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 657,
+      "protein": 40.7,
+      "carbs": 61.4,
+      "fat": 27.7,
+      "fiber": 6.8
+    },
+    "source": "local"
+  },
+  {
+    "id": "salmon-buckwheat-vegetables",
+    "title": "סלמון אפוי עם כוסמת וירקות",
+    "icon": "🐟",
+    "meals": [
+      "lunch"
+    ],
+    "prepTimeMinutes": 35,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "salmon",
+        "amount": 150
+      },
+      {
+        "ingredientId": "buckwheat",
+        "amount": 200
+      },
+      {
+        "ingredientId": "carrot",
+        "amount": 60
+      },
+      {
+        "ingredientId": "green-beans",
+        "amount": 100
+      },
+      {
+        "ingredientId": "lemon",
+        "amount": 10
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": 4
+      }
+    ],
+    "steps": [
+      "מחממים תנור ל-200 מעלות. מניחים את הסלמון בתבנית עם מלח ומיץ לימון.",
+      "מסדרים סביבו את הגזר והשעועית הירוקה ואופים 15-18 דקות.",
+      "מבשלים את הכוסמת לפי ההוראות.",
+      "מגישים את הסלמון והירקות על הכוסמת עם פטרוזיליה."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 555,
+      "protein": 39.8,
+      "carbs": 53.6,
+      "fat": 21.6,
+      "fiber": 9.9
+    },
+    "source": "local"
+  },
+  {
+    "id": "chicken-pasta-green-beans",
+    "title": "פסטה עם פרגיות, גזר ושעועית ירוקה",
+    "icon": "🍝",
+    "meals": [
+      "lunch"
+    ],
+    "prepTimeMinutes": 30,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "pasta",
+        "amount": 200
+      },
+      {
+        "ingredientId": "chicken-thigh",
+        "amount": 180
+      },
+      {
+        "ingredientId": "carrot",
+        "amount": 60
+      },
+      {
+        "ingredientId": "green-beans",
+        "amount": 80
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": 5
+      }
+    ],
+    "steps": [
+      "מבשלים את הפסטה ושומרים חצי כוס ממי הבישול.",
+      "צולים את הפרגיות במחבת וחותכים לקוביות.",
+      "מוסיפים למחבת את הגזר והשעועית עם מעט ממי הפסטה ומבשלים עד ריכוך.",
+      "מערבבים את הפסטה עם הפרגיות והירקות ומפזרים פטרוזיליה."
+    ],
+    "tags": [
+      "lactose-free",
+      "stomach-friendly"
+    ],
+    "nutrition": {
+      "calories": 586,
+      "protein": 49.2,
+      "carbs": 73.5,
+      "fat": 9.5,
+      "fiber": 7.7
+    },
+    "source": "local"
+  },
+  {
+    "id": "tuna-spelt-slice",
+    "title": "פרוסת לחם כוסמין עם טונה",
+    "icon": "🥪",
+    "meals": [
+      "snack"
+    ],
+    "prepTimeMinutes": 3,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "spelt-bread",
+        "amount": 30
+      },
+      {
+        "ingredientId": "tuna",
+        "amount": 56
+      },
+      {
+        "ingredientId": "parsley",
+        "amount": 2
+      }
+    ],
+    "steps": [
+      "מערבבים את הטונה עם פטרוזיליה וקורט מלח.",
+      "מורחים על פרוסת הלחם."
+    ],
+    "tags": [
+      "lactose-free",
+      "stomach-friendly"
+    ],
+    "nutrition": {
+      "calories": 140,
+      "protein": 17.6,
+      "carbs": 12.7,
+      "fat": 1.2,
+      "fiber": 1.9
+    },
+    "source": "local"
+  },
+  {
+    "id": "milk-banana-shake",
+    "title": "שייק חלב ללא לקטוז ובננה",
+    "icon": "🥛",
+    "meals": [
+      "snack"
+    ],
+    "prepTimeMinutes": 3,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "lactose-free-milk",
+        "amount": 240
+      },
+      {
+        "ingredientId": "banana",
+        "amount": 59
+      }
+    ],
+    "steps": [
+      "טוחנים את החלב והבננה בבלנדר עם כמה קוביות קרח."
+    ],
+    "tags": [
+      "lactose-free",
+      "stomach-friendly"
+    ],
+    "nutrition": {
+      "calories": 173,
+      "protein": 8.5,
+      "carbs": 25,
+      "fat": 5,
+      "fiber": 1.5
+    },
+    "source": "local"
+  },
+  {
+    "id": "protein-yogurt-banana-shake",
+    "title": "שייק יוגורט חלבון ובננה",
+    "icon": "🥤",
+    "meals": [
+      "breakfast"
+    ],
+    "prepTimeMinutes": 3,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "protein-yogurt",
+        "amount": 200
+      },
+      {
+        "ingredientId": "banana",
+        "amount": 118
+      },
+      {
+        "ingredientId": "oats",
+        "amount": 50
+      },
+      {
+        "ingredientId": "almonds",
+        "amount": 6
+      },
+      {
+        "ingredientId": "cashews",
+        "amount": 10
+      },
+      {
+        "ingredientId": "chia-seeds",
+        "amount": 4
+      }
+    ],
+    "steps": [
+      "שמים בבלנדר גביע יוגורט חלבון, בננה, 5 כפות שיבולת שועל, 5 שקדים, 7 קשיו וכפית זרעי צ'יה.",
+      "מוסיפים 2 כוסות מים (כ-480 מ\"ל) וטוחנים עד שהשייק חלק."
+    ],
+    "tags": [
+      "lactose-free",
+      "stomach-friendly"
+    ],
+    "nutrition": {
+      "calories": 528,
+      "protein": 31.7,
+      "carbs": 77.8,
+      "fat": 12.7,
+      "fiber": 10.7
+    },
+    "source": "local"
+  },
+  {
+    "id": "protein-yogurt-granola-bowl",
+    "title": "קערת יוגורט חלבון וגרנולה עם פירות ואגוזים",
+    "icon": "🥣",
+    "meals": [
+      "breakfast"
+    ],
+    "prepTimeMinutes": 3,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "protein-yogurt",
+        "amount": 200
+      },
+      {
+        "ingredientId": "granola",
+        "amount": 40
+      },
+      {
+        "ingredientId": "banana",
+        "amount": 118
+      },
+      {
+        "ingredientId": "blueberries",
+        "amount": 50
+      },
+      {
+        "ingredientId": "almonds",
+        "amount": 10
+      },
+      {
+        "ingredientId": "cashews",
+        "amount": 10
+      },
+      {
+        "ingredientId": "chia-seeds",
+        "amount": 4
+      }
+    ],
+    "steps": [
+      "שופכים את היוגורט לקערה.",
+      "מפזרים מעל גרנולה, בננה פרוסה, אוכמניות, שקדים וקשיו.",
+      "מסיימים בכפית זרעי צ'יה."
+    ],
+    "tags": [
+      "lactose-free",
+      "stomach-friendly"
+    ],
+    "nutrition": {
+      "calories": 566,
+      "protein": 30.1,
+      "carbs": 78.1,
+      "fat": 17.4,
+      "fiber": 10.1
+    },
+    "source": "local"
+  },
+  {
+    "id": "egg-salad-white-cheese",
+    "title": "סלט ביצים עם גבינה ובצל ירוק",
+    "icon": "🥚",
+    "meals": [
+      "breakfast",
+      "dinner"
+    ],
+    "prepTimeMinutes": 10,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "eggs",
+        "amount": 100
+      },
+      {
+        "ingredientId": "white-cheese",
+        "amount": 60
+      },
+      {
+        "ingredientId": "green-onion",
+        "amount": 12
+      }
+    ],
+    "steps": [
+      "מבשלים את הביצים 9-10 דקות, מקררים ומקלפים.",
+      "מועכים את הביצים במזלג ומערבבים עם הגבינה הלבנה.",
+      "מוסיפים בצל ירוק קצוץ וקורט מלח."
+    ],
+    "tags": [],
+    "nutrition": {
+      "calories": 205,
+      "protein": 18.2,
+      "carbs": 4,
+      "fat": 12.5,
+      "fiber": 0.3
+    },
+    "source": "local"
+  },
+  {
+    "id": "tuna-mayo-salad",
+    "title": "סלט טונה עם מיונז",
+    "icon": "🥗",
+    "meals": [
+      "breakfast",
+      "dinner"
+    ],
+    "prepTimeMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "ingredientId": "tuna",
+        "amount": 112
+      },
+      {
+        "ingredientId": "mayonnaise",
+        "amount": 14
+      }
+    ],
+    "steps": [
+      "מסננים היטב את הטונה.",
+      "מערבבים עם כף מיונז וקורט מלח."
+    ],
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 225,
+      "protein": 28.7,
+      "carbs": 0.1,
+      "fat": 11.4,
+      "fiber": 0
+    },
+    "source": "local"
+  },
+  {
+    "id": "eggs-avocado-bread",
+    "title": "ביצים עם אבוקדו ולחם",
+    "icon": "🥑",
+    "meals": [
+      "breakfast",
+      "dinner"
+    ],
+    "prepTimeMinutes": 10,
+    "ingredients": [
+      {
+        "ingredientId": "eggs",
+        "amount": 100
+      },
+      {
+        "ingredientId": "whole-wheat-bread",
+        "amount": 60
+      },
+      {
+        "ingredientId": "avocado",
+        "amount": 70
+      },
+      {
+        "ingredientId": "olive-oil",
+        "amount": 3
+      }
+    ],
+    "steps": [
+      "מחממים מחבת עם מעט שמן זית ומכינים 2 ביצים (עין או חביתה) על אש בינונית.",
+      "קולים 2 פרוסות לחם מלא.",
+      "מועכים חצי אבוקדו עם קורט מלח ומורחים על הלחם.",
+      "מניחים את הביצים מעל ומגישים."
+    ],
+    "servings": 1,
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 433,
+      "protein": 21.4,
+      "carbs": 32.2,
+      "fat": 24.9,
+      "fiber": 8.3
+    },
+    "source": "local"
+  },
+  {
+    "id": "spaghetti-bolognese",
+    "title": "ספגטי בולונז",
+    "icon": "🍝",
+    "meals": [
+      "lunch"
+    ],
+    "prepTimeMinutes": 25,
+    "ingredients": [
+      {
+        "ingredientId": "pasta",
+        "amount": 200
+      },
+      {
+        "ingredientId": "ground-beef",
+        "amount": 150
+      },
+      {
+        "ingredientId": "tomato-sauce",
+        "amount": 150
+      },
+      {
+        "ingredientId": "onion",
+        "amount": 50
+      },
+      {
+        "ingredientId": "garlic",
+        "amount": 3
+      },
+      {
+        "ingredientId": "olive-oil",
+        "amount": 5
+      }
+    ],
+    "steps": [
+      "מבשלים ספגטי במים רותחים עם מלח לפי ההוראות (כ-10 דקות) ומסננים.",
+      "מטגנים בצל קצוץ ושום בכפית שמן זית 3-4 דקות.",
+      "מוסיפים את הבשר הטחון ומפוררים במחבת עד שהוא משחים.",
+      "מוסיפים רוטב עגבניות, מתבלים במלח ופלפל ומבשלים 10 דקות על אש נמוכה.",
+      "מערבבים עם הספגטי ומגישים."
+    ],
+    "servings": 1,
+    "tags": [
+      "lactose-free"
+    ],
+    "nutrition": {
+      "calories": 743,
+      "protein": 42.1,
+      "carbs": 75.5,
+      "fat": 29.9,
+      "fiber": 6.9
+    },
+    "source": "local"
+  }
+]
