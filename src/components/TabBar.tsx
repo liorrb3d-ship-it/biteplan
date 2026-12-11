@@ -1,7 +1,7 @@
-import { BookOpen, CalendarDays, ChartColumn, Cigarette, GlassWater, Pill, ShoppingBasket, type LucideIcon } from 'lucide-react'
+import { NotebookPen, BookOpen, CalendarDays, ChartColumn, Cigarette, GlassWater, Pill, ShoppingBasket, type LucideIcon } from 'lucide-react'
 
-export type AppTab = 'plan' | 'recipes' | 'ingredients' | 'drinks' | 'smoking' | 'meds' | 'history'
-export const APP_TABS: AppTab[] = ['plan', 'recipes', 'ingredients', 'drinks', 'smoking', 'meds', 'history']
+export type AppTab = 'plan' | 'recipes' | 'ingredients' | 'drinks' | 'smoking' | 'meds' | 'journal' | 'history'
+export const APP_TABS: AppTab[] = ['plan', 'recipes', 'ingredients', 'drinks', 'smoking', 'meds', 'journal', 'history']
 
 const TABS: [AppTab, string, LucideIcon][] = [
   ['plan', 'תכנון', CalendarDays],
@@ -10,6 +10,7 @@ const TABS: [AppTab, string, LucideIcon][] = [
   ['drinks', 'שתייה', GlassWater],
   ['smoking', 'עישון', Cigarette],
   ['meds', 'תרופות', Pill],
+  ['journal', 'יומן', NotebookPen],
   ['history', 'היסטוריה', ChartColumn],
 ]
 
@@ -18,7 +19,7 @@ interface Props {
   onChange: (t: AppTab) => void
 }
 
-/** App sections: a fixed bottom bar on phones (seven compact icon + label tabs, ~53 px each at 375 px), sticky top tabs from md up. */
+/** App sections: a fixed bottom bar on phones (eight compact icon + label tabs, ~47 px each at 375 px), sticky top tabs from md up. */
 export default function TabBar({ tab, onChange }: Props) {
   const pick = (t: AppTab) => {
     onChange(t)
@@ -39,7 +40,7 @@ export default function TabBar({ tab, onChange }: Props) {
               role="tab"
               aria-selected={on}
               onClick={() => pick(id)}
-              className={`flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 text-[11px] leading-tight font-medium transition-colors md:min-h-10 md:flex-none md:flex-row md:gap-2 md:rounded-xl md:px-3 md:text-sm ${
+              className={`flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0 text-[10px] leading-tight min-[400px]:text-[11px] font-medium transition-colors md:min-h-10 md:flex-none md:flex-row md:gap-2 md:rounded-xl md:px-3 md:text-sm ${
                 on ? 'text-emerald-700 dark:text-emerald-400 md:bg-emerald-50 dark:md:bg-emerald-950/50' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 md:hover:bg-slate-100 dark:md:hover:bg-slate-800'
               }`}
             >

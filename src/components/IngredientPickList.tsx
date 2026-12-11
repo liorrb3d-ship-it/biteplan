@@ -1,6 +1,6 @@
 import { Plus } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
-import type { ActiveFilters, Ingredient, PlannedMeal } from '../types'
+import { SNACK_CATEGORY, SNACK_LABEL, type ActiveFilters, type Ingredient, type PlannedMeal } from '../types'
 import { matchesFilters, nutritionFor, sumNutrition } from '../utils/calculations'
 import { defaultPick, pickAmount, pickToMeal, type IngredientPick } from '../utils/singleItems'
 import IngredientPickRow from './IngredientPickRow'
@@ -21,9 +21,10 @@ interface Props {
 /** "מצרכים בודדים" tab (and global search): pick several ingredients with amounts and add them in one go. */
 export default function IngredientPickList({ ingredients, filters, query, onAdd, before, heading, emptyText }: Props) {
   const [picks, setPicks] = useState<Record<string, IngredientPick>>({})
+  const [snacksOnly, setSnacksOnly] = useState(false)
   const q = query.trim()
   const list = ingredients
-    .filter((i) => matchesFilters(i.tags, filters) && i.nameHe.includes(q))
+    .filter((i) => matchesFilters(i.tags, filters) && i.nameHe.includes(q) && (!snacksOnly || i.category === SNACK_CATEGORY))
     .sort((a, b) => a.nameHe.localeCompare(b.nameHe, 'he'))
   const byId = new Map(ingredients.map((i) => [i.id, i]))
   const chosen = Object.entries(picks).flatMap(([id, p]) => {
@@ -39,6 +40,18 @@ export default function IngredientPickList({ ingredients, filters, query, onAdd,
     <>
       <ul className="flex-1 space-y-1.5 overflow-y-auto p-3">
         {before}
+        <li className="flex">
+          <button
+            type="button"
+            aria-pressed={snacksOnly}
+            onClick={() => setSnacksOnly((v) => !v)}
+            className={`min-h-8 rounded-full px-3 text-sm font-medium ring-1 ${
+              snacksOnly ? 'bg-amber-500 text-white ring-amber-500' : 'bg-white text-slate-700 ring-slate-300 dark:bg-slate-900 dark:text-slate-200 dark:ring-slate-600'
+            }`}
+          >
+            🍿 {SNACK_LABEL}
+          </button>
+        </li>
         {heading && list.length > 0 && <li className="pt-2 text-xs font-semibold text-slate-500 dark:text-slate-400">{heading}</li>}
         {list.length === 0 && emptyText !== '' && (
           <li className="py-6 text-center text-sm text-slate-500 dark:text-slate-400">{emptyText ?? 'אין מצרכים מתאימים לסינון הנוכחי.'}</li>

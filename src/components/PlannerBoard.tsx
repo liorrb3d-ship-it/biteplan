@@ -29,10 +29,11 @@ interface Props {
   onSaveRecipe: (draft: RecipeDraft) => Recipe
   onAdd: (date: string, slot: MealType, meal: Omit<PlannedMeal, 'id'>) => void
   onRemove: (date: string, slot: MealType, mealId: string) => void
+  onToggleEaten: (date: string, slot: MealType, mealId: string) => void
 }
 
 export default function PlannerBoard(props: Props) {
-  const { today, view, onViewChange, getDay, ingredients, recipes, filters, onSaveRecipe, onAdd, onRemove } = props
+  const { today, view, onViewChange, getDay, ingredients, recipes, filters, onSaveRecipe, onAdd, onRemove, onToggleEaten } = props
   const [clip, setClip] = useState<PlannedMeal | null>(null)
   const [viewing, setViewing] = useState<PlannedMeal | null>(null)
   const [picking, setPicking] = useState<{ date: string; slot: MealType } | null>(null)
@@ -43,6 +44,7 @@ export default function PlannerBoard(props: Props) {
   const textFor = (ds: string[]) => () => menuText(ds.map(getDay), today, ingredients)
   const actions: SlotActions = {
     onRemove,
+    onToggleEaten,
     clip,
     onCopy: (m) => setClip((c) => (c?.id === m.id ? null : m)),
     onOpen: setViewing,

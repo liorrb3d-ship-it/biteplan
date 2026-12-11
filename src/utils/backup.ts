@@ -15,7 +15,7 @@ export interface Backup {
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 
-/** Every biteplan.* key: profile/targets, custom + edited recipes and ingredients (with icons), plans (meal history), drinks, smoking, drink goals, cup sizes, smoking limits, medications + intake log, filters. */
+/** Every biteplan.* key: profile/targets, custom + edited recipes and ingredients (with icons), plans (meal history), drinks, smoking, drink goals, cup sizes, smoking limits, medications + intake log, daily journal (weight, ratings, notes), reminder times, filters. Eaten ("היה טעים") marks live inside plans. */
 export function collectBackup(): Backup {
   const data: Record<string, unknown> = {}
   for (let i = 0; i < localStorage.length; i++) {
@@ -73,7 +73,7 @@ export function parseBackup(text: string): { data: Record<string, unknown>; expo
     data[key] = unwrap(v)
   }
   if (data[PLANS] !== undefined) data[PLANS] = migratePlans(data[PLANS], todayISO())
-  const known = ['profile', 'plans', 'customRecipes', 'customIngredients', 'ingredientOverrides', 'drinks', 'smoking', 'drinkGoals', 'smokeLimits', 'cupSizes', 'meds', 'medLog'].some((k) => PREFIX + k in data)
+  const known = ['profile', 'plans', 'customRecipes', 'customIngredients', 'ingredientOverrides', 'drinks', 'smoking', 'drinkGoals', 'smokeLimits', 'cupSizes', 'meds', 'medLog', 'reminders', 'journal'].some((k) => PREFIX + k in data)
   return known ? { data, exportedAt: typeof raw.exportedAt === 'string' ? raw.exportedAt : undefined } : null
 }
 

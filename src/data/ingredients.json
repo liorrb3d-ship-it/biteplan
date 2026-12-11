@@ -160,7 +160,7 @@
     "nameHe": "בננה",
     "icon": "🍌",
     "nameEn": "Banana",
-    "category": "fruit",
+    "category": "snack",
     "basis": "g",
     "state": "raw",
     "per100": {
@@ -359,7 +359,7 @@
     "nameHe": "גזר",
     "icon": "🥕",
     "nameEn": "Carrot",
-    "category": "vegetable",
+    "category": "snack",
     "basis": "g",
     "state": "raw",
     "per100": {
@@ -532,6 +532,33 @@
     ],
     "isStaple": true,
     "inStock": true
+  },
+  {
+    "id": "nut-bar",
+    "nameHe": "חטיף אגוזים",
+    "icon": "🥜",
+    "nameEn": "Nut bar",
+    "category": "snack",
+    "basis": "g",
+    "state": "packaged",
+    "per100": {
+      "calories": 500,
+      "protein": 15,
+      "carbs": 40,
+      "fat": 35,
+      "fiber": 7.5
+    },
+    "unit": {
+      "nameHe": "חטיף",
+      "pluralHe": "חטיפים",
+      "amount": 40
+    },
+    "tags": [
+      "lactose-free"
+    ],
+    "isStaple": true,
+    "inStock": true,
+    "note": "Typical label values (KIND-style bar, 40 g)."
   },
   {
     "id": "lactose-free-milk",
@@ -1018,6 +1045,33 @@
     "inStock": true
   },
   {
+    "id": "rice-cakes",
+    "nameHe": "פריכיות",
+    "icon": "🍘",
+    "nameEn": "Rice cakes",
+    "category": "snack",
+    "basis": "g",
+    "state": "plain",
+    "per100": {
+      "calories": 387,
+      "protein": 8.2,
+      "carbs": 81.5,
+      "fat": 2.8,
+      "fiber": 4.2
+    },
+    "unit": {
+      "nameHe": "פריכייה",
+      "pluralHe": "פריכיות",
+      "amount": 9
+    },
+    "tags": [
+      "lactose-free",
+      "stomach-friendly"
+    ],
+    "isStaple": true,
+    "inStock": true
+  },
+  {
     "id": "radish",
     "nameHe": "צנונית",
     "icon": "🥗",
@@ -1376,7 +1430,7 @@
     "nameHe": "תמרים",
     "icon": "🌴",
     "nameEn": "Medjool dates",
-    "category": "fruit",
+    "category": "snack",
     "basis": "g",
     "per100": {
       "calories": 277,
@@ -1425,10 +1479,10 @@
   },
   {
     "id": "green-apple",
-    "nameHe": "תפוח ירוק",
+    "nameHe": "תפוח סמיט",
     "icon": "🍏",
-    "nameEn": "Green apple",
-    "category": "fruit",
+    "nameEn": "Granny Smith apple",
+    "category": "snack",
     "basis": "g",
     "state": "raw",
     "per100": {

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import BackupControls from './components/BackupControls'
+import RemindersButton from './components/RemindersButton'
 import IngredientManager from './components/IngredientManager'
 import PlannerBoard from './components/PlannerBoard'
 import PlannerDnd from './components/PlannerDnd'
@@ -7,6 +8,7 @@ import ProfileSummary from './components/ProfileSummary'
 import RecipeFinder from './components/RecipeFinder'
 import TabBar, { APP_TABS, type AppTab } from './components/TabBar'
 import ThemeToggle from './components/ThemeToggle'
+import DailyJournal from './components/DailyJournal'
 import DrinksTracker from './components/DrinksTracker'
 import HistoryDashboard from './components/HistoryDashboard'
 import MedsTracker from './components/MedsTracker'
@@ -17,6 +19,7 @@ import { useIngredients } from './hooks/useIngredients'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import { useRecipeLibrary } from './hooks/useRecipeLibrary'
 import { usePlans } from './hooks/usePlans'
+import { useReminders } from './hooks/useReminders'
 import { useToday } from './hooks/useToday'
 import { DEFAULT_PROFILE, VIEW_OFFSET, type ActiveFilters, type PlannerView, type UserProfile } from './types'
 import type { RecipeDraft } from './hooks/useRecipeLibrary'
@@ -47,8 +50,8 @@ function App() {
     setStoredTab(t)
   }
   const today = useToday()
-  const { plans, getDay, addMeal, moveMeal, removeMeal, refreshRecipe } = usePlans(today)
-  // Meal reminders (useMealReminders + MealReminders) are paused for now; the code is kept for later.
+  const { plans, getDay, addMeal, moveMeal, removeMeal, toggleEaten, refreshRecipe } = usePlans(today)
+  const reminders = useReminders(getDay)
   const library = useRecipeLibrary()
   /** Recipe edits made from the planner also update that recipe's planned meals from today on. */
   const saveRecipe = (draft: RecipeDraft) => {
@@ -70,6 +73,7 @@ function App() {
           <h1 className="text-2xl font-bold">BitePlan</h1>
           <div className="flex items-center gap-2">
             <BackupControls />
+            <RemindersButton {...reminders} />
             <ThemeToggle />
           </div>
         </header>
@@ -89,6 +93,7 @@ function App() {
                 onSaveRecipe={saveRecipe}
                 onAdd={addMeal}
                 onRemove={removeMeal}
+                onToggleEaten={toggleEaten}
               />
             </>
           )}
@@ -117,6 +122,7 @@ function App() {
         {tab === 'drinks' && <DrinksTracker today={today} />}
         {tab === 'smoking' && <SmokingTracker today={today} />}
         {tab === 'meds' && <MedsTracker today={today} />}
+        {tab === 'journal' && <DailyJournal today={today} />}
         {tab === 'history' && <HistoryDashboard today={today} plans={plans} getDay={getDay} ingredients={ingredients} profile={profile} />}
       </main>
     </MealIconContext.Provider>

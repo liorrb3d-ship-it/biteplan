@@ -1,18 +1,19 @@
 import { Fragment, useState } from 'react'
 import type { IngredientEdit } from '../hooks/useIngredients'
-import type { ActiveFilters, Ingredient } from '../types'
+import { SNACK_CATEGORY, SNACK_LABEL, type ActiveFilters, type Ingredient } from '../types'
 import { matchesFilters } from '../utils/calculations'
 import AddIngredientForm from './AddIngredientForm'
 import FilterToggles from './FilterToggles'
 import IngredientEditForm from './IngredientEditForm'
 import IngredientRow from './IngredientRow'
 
-type View = 'all' | 'inStock' | 'staple'
+type View = 'all' | 'inStock' | 'staple' | 'snacks'
 
 const VIEWS: [View, string][] = [
   ['all', 'הכל'],
   ['inStock', 'במלאי'],
   ['staple', 'קבועים'],
+  ['snacks', `🍿 ${SNACK_LABEL}`],
 ]
 
 interface Props {
@@ -34,7 +35,7 @@ export default function IngredientManager(props: Props) {
   const visible = ingredients.filter(
     (i) =>
       matchesFilters(i.tags, filters) &&
-      (view === 'all' || (view === 'inStock' ? i.inStock : i.isStaple)) &&
+      (view === 'all' || (view === 'snacks' ? i.category === SNACK_CATEGORY : view === 'inStock' ? i.inStock : i.isStaple)) &&
       i.nameHe.includes(query.trim()),
   )
 
@@ -43,21 +44,22 @@ export default function IngredientManager(props: Props) {
       <header className="flex flex-wrap items-center gap-3 border-b border-slate-200 dark:border-slate-700 p-3">
         <h2 className="text-lg font-semibold">מצרכים</h2>
         <FilterToggles filters={filters} onChange={onFiltersChange} />
-        <div className="ms-auto flex items-center gap-2">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:ms-auto sm:w-auto">
           <input
             type="search"
             placeholder="חיפוש…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-32 rounded-lg border border-slate-300 dark:border-slate-600 px-2 py-1 text-sm"
+            className="min-w-0 flex-1 rounded-lg border border-slate-300 dark:border-slate-600 px-2 py-1 text-sm"
           />
-          <div className="flex rounded-lg bg-slate-100 dark:bg-slate-800 p-0.5 text-sm">
+          <div className="grid w-full grid-cols-4 rounded-lg bg-slate-100 dark:bg-slate-800 p-0.5 text-sm sm:flex sm:w-auto">
             {VIEWS.map(([v, label]) => (
               <button
                 key={v}
                 type="button"
                 onClick={() => setView(v)}
-                className={`rounded-md px-2 py-0.5 ${view === v ? 'bg-white dark:bg-slate-600 shadow-sm' : 'text-slate-600 dark:text-slate-300'}`}
+                aria-pressed={view === v}
+                className={`whitespace-nowrap rounded-md px-2 py-0.5 ${view === v ? 'bg-white dark:bg-slate-600 shadow-sm' : 'text-slate-600 dark:text-slate-300'}`}
               >
                 {label}
               </button>

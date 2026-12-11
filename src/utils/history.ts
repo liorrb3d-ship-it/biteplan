@@ -1,10 +1,10 @@
 import { addDaysISO, isISODate, lastDays } from './dates'
 
 export type HistoryRange = '7' | '30' | 'all'
-export type HistoryCategory = 'food' | 'drinks' | 'smoking' | 'meds'
+export type HistoryCategory = 'food' | 'drinks' | 'smoking' | 'meds' | 'journal'
 
 export const RANGE_LABELS: Record<HistoryRange, string> = { '7': '7 ימים', '30': '30 ימים', all: 'הכל' }
-export const CATEGORY_LABELS: Record<HistoryCategory, string> = { food: '🍽️ אוכל', drinks: '💧 שתייה', smoking: '🚬 עישון', meds: '💊 תרופות ותוספים' }
+export const CATEGORY_LABELS: Record<HistoryCategory, string> = { food: '🍽️ אוכל', drinks: '💧 שתייה', smoking: '🚬 עישון', meds: '💊 תרופות ותוספים', journal: '📓 יומן ומשקל' }
 
 /** Longest span "הכל" shows, so a stray old date can't build a huge chart. */
 const MAX_DAYS = 366

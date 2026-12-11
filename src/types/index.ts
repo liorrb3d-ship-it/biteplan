@@ -13,6 +13,11 @@ export type IngredientCategory =
   | 'nut-seed'
   | 'fat'
   | 'sweetener'
+  | 'snack'
+
+/** Category shown as its own filter chip in the ingredients view and the meal picker. */
+export const SNACK_CATEGORY: IngredientCategory = 'snack'
+export const SNACK_LABEL = 'נישנושים'
 
 /** Nutrition values for one `basis` amount (100 g or 100 ml). */
 export interface Nutrition {
@@ -128,6 +133,8 @@ export interface PlannedMeal {
   items?: RecipeIngredient[]
   /** Manual per-serving values (custom recipes); overrides `items` totals. */
   nutrition?: Nutrition
+  /** Marked "היה טעים" (eaten) on its day; never copied by paste or quick add. */
+  eaten?: boolean
 }
 
 export interface DayPlan {

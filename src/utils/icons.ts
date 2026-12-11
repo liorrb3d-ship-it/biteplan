@@ -14,6 +14,7 @@ const CATEGORY_ICON: Record<IngredientCategory, string> = {
   'nut-seed': '🥜',
   fat: '🫒',
   sweetener: '🍯',
+  snack: '🍿',
 }
 
 const MEAL_ICON: Record<RecipeMeal, string> = { breakfast: '🍳', lunch: '🍛', dinner: '🥗', snack: '🍎' }

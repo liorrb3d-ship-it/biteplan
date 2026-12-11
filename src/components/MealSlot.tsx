@@ -12,6 +12,8 @@ export interface SlotActions {
   onCopy: (meal: PlannedMeal) => void
   /** Opens the meal details modal. */
   onOpen: (meal: PlannedMeal) => void
+  /** "היה טעים" toggle. */
+  onToggleEaten: (date: string, slot: MealType, mealId: string) => void
   /** The copied meal, if any; enables "paste" on every slot. */
   clip: PlannedMeal | null
   onPaste: (date: string, slot: MealType) => void
@@ -80,6 +82,7 @@ export default function MealSlot({ date, slot, meals, actions }: Props) {
               onRemove={actions.onRemove}
               onCopy={actions.onCopy}
               onOpen={actions.onOpen}
+              onToggleEaten={actions.onToggleEaten}
               copied={clip?.id === m.id}
             />
           ))}

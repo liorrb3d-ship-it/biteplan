@@ -31,7 +31,8 @@ export function usePlans(today: string) {
   const addMeal = (date: string, slot: MealType, meal: Omit<PlannedMeal, 'id'>) =>
     setPlans((p) => {
       const day = normalizeDay(date, p[date])
-      const entry = { ...structuredClone(meal), id: newMealId() }
+      const { eaten: _eaten, ...rest } = meal
+      const entry = { ...structuredClone(rest), id: newMealId() }
       return { ...p, [date]: { ...day, meals: { ...day.meals, [slot]: [...day.meals[slot], entry] } } }
     })
 
@@ -66,6 +67,19 @@ export function usePlans(today: string) {
       return { ...p, [date]: { ...day, meals: { ...day.meals, [slot]: list } } }
     })
 
+  /** "היה טעים": marks a meal as eaten (or not) on its day. */
+  const toggleEaten = (date: string, slot: MealType, mealId: string) =>
+    setPlans((p) => {
+      if (!p[date]) return p
+      const day = normalizeDay(date, p[date])
+      const list = day.meals[slot].map((m) => {
+        if (m.id !== mealId) return m
+        const { eaten, ...rest } = m
+        return eaten ? rest : { ...rest, eaten: true }
+      })
+      return { ...p, [date]: { ...day, meals: { ...day.meals, [slot]: list } } }
+    })
+
   /** After a recipe edit: planned copies of it from `fromDate` on take the new title, items and values (ids kept). */
   const refreshRecipe = (recipeId: string, meal: Omit<PlannedMeal, 'id'>, fromDate: string) =>
     setPlans((p) => {
@@ -75,11 +89,11 @@ export function usePlans(today: string) {
         const day = normalizeDay(date, raw)
         if (!Object.values(day.meals).some((list) => list.some((m) => m.recipeId === recipeId))) continue
         for (const slot of Object.keys(day.meals) as MealType[])
-          day.meals[slot] = day.meals[slot].map((m) => (m.recipeId === recipeId ? { ...structuredClone(meal), id: m.id } : m))
+          day.meals[slot] = day.meals[slot].map((m) => (m.recipeId === recipeId ? { ...structuredClone(meal), id: m.id, ...(m.eaten && { eaten: true }) } : m))
         out[date] = day
       }
       return out
     })
 
-  return { plans, setPlans, getDay, addMeal, moveMeal, removeMeal, refreshRecipe }
+  return { plans, setPlans, getDay, addMeal, moveMeal, removeMeal, toggleEaten, refreshRecipe }
 }

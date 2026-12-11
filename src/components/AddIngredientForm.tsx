@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { TAG_LABELS, type DietTag, type Ingredient } from '../types'
+import { SNACK_CATEGORY, SNACK_LABEL, TAG_LABELS, type DietTag, type Ingredient } from '../types'
 
 type NewIngredient = Omit<Ingredient, 'id' | 'isCustom'>
 
@@ -15,6 +15,7 @@ const EMPTY = { name: '', protein: '', calories: '', carbs: '', fat: '' }
 export default function AddIngredientForm({ onAdd }: { onAdd: (i: NewIngredient) => void }) {
   const [form, setForm] = useState(EMPTY)
   const [tags, setTags] = useState<DietTag[]>([])
+  const [snack, setSnack] = useState(false)
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -22,7 +23,7 @@ export default function AddIngredientForm({ onAdd }: { onAdd: (i: NewIngredient)
     onAdd({
       nameHe: form.name.trim(),
       nameEn: '',
-      category: 'protein',
+      category: snack ? SNACK_CATEGORY : 'protein',
       basis: 'g',
       per100: {
         protein: Number(form.protein) || 0,
@@ -37,6 +38,7 @@ export default function AddIngredientForm({ onAdd }: { onAdd: (i: NewIngredient)
     })
     setForm(EMPTY)
     setTags([])
+    setSnack(false)
   }
 
   const toggleTag = (t: DietTag) =>
@@ -73,6 +75,10 @@ export default function AddIngredientForm({ onAdd }: { onAdd: (i: NewIngredient)
           {TAG_LABELS[t]}
         </label>
       ))}
+      <label className="flex items-center gap-1 pb-1 text-sm">
+        <input type="checkbox" checked={snack} onChange={(e) => setSnack(e.target.checked)} />
+        {SNACK_LABEL}
+      </label>
       <button
         type="submit"
         className="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700"
