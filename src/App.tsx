@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import BackupControls from './components/BackupControls'
 import RemindersButton from './components/RemindersButton'
 import IngredientManager from './components/IngredientManager'
@@ -13,6 +13,9 @@ import DrinksTracker from './components/DrinksTracker'
 import HistoryDashboard from './components/HistoryDashboard'
 import MedsTracker from './components/MedsTracker'
 import SmokingTracker from './components/SmokingTracker'
+import Toast from './components/Toast'
+import { MealInfoContext, mealInfo } from './hooks/useMealInfo'
+import { useShakeWater } from './hooks/useShakeWater'
 import { MealIconContext } from './hooks/useMealIcon'
 import { mealIcon } from './utils/icons'
 import { useIngredients } from './hooks/useIngredients'
@@ -50,7 +53,12 @@ function App() {
     setStoredTab(t)
   }
   const today = useToday()
-  const { plans, getDay, addMeal, moveMeal, removeMeal, toggleEaten, refreshRecipe } = usePlans(today)
+  const { plans, getDay, addMeal, moveMeal, removeMeal, toggleEaten, updateMeal, refreshRecipe } = usePlans(today)
+  const [toast, setToast] = useState<string | null>(null)
+  const clearToast = useCallback(() => setToast(null), [])
+  useShakeWater(plans, ingredients, today, (d) =>
+    setToast(d > 0 ? (d === 1 ? 'נוספה כוס מים מהשייק' : `נוספו ${d} כוסות מים מהשייק`) : d === -1 ? 'הופחתה כוס מים (השייק הוסר)' : `הופחתו ${-d} כוסות מים (השייק הוסר)`),
+  )
   const reminders = useReminders(getDay)
   const library = useRecipeLibrary()
   /** Recipe edits made from the planner also update that recipe's planned meals from today on. */
@@ -63,11 +71,14 @@ function App() {
   // The profile bar follows the day picked in the planner.
   const focusDate = addDaysISO(today, VIEW_OFFSET[view] ?? 0)
   const totals = dayTotals(getDay(focusDate), ingredients)
+  const eatenTotals = dayTotals(getDay(focusDate), ingredients, true)
 
   const iconOf = (m: Parameters<typeof mealIcon>[0]) => mealIcon(m, library.all, ingredients)
+  const infoOf = (m: Parameters<typeof mealIcon>[0]) => mealInfo(m, library.all, ingredients)
 
   return (
     <MealIconContext.Provider value={iconOf}>
+    <MealInfoContext.Provider value={infoOf}>
       <main className="mx-auto min-h-screen max-w-4xl space-y-4 px-3 pt-3 pb-24 text-slate-800 dark:text-slate-100 sm:px-4 md:pb-6">
         <header className="flex flex-wrap items-center justify-between gap-2">
           <h1 className="text-2xl font-bold">BitePlan</h1>
@@ -81,7 +92,7 @@ function App() {
         <PlannerDnd getDay={getDay} onMove={moveMeal} onAdd={addMeal}>
           {tab === 'plan' && (
             <>
-              <ProfileSummary profile={profile} onProfileChange={setProfile} totals={totals} dayLabel={relativeDay(focusDate, today)} />
+              <ProfileSummary profile={profile} onProfileChange={setProfile} totals={totals} eaten={eatenTotals} dayLabel={relativeDay(focusDate, today)} />
               <PlannerBoard
                 today={today}
                 view={view}
@@ -94,6 +105,7 @@ function App() {
                 onAdd={addMeal}
                 onRemove={removeMeal}
                 onToggleEaten={toggleEaten}
+                onUpdateMeal={updateMeal}
               />
             </>
           )}
@@ -124,7 +136,9 @@ function App() {
         {tab === 'meds' && <MedsTracker today={today} />}
         {tab === 'journal' && <DailyJournal today={today} />}
         {tab === 'history' && <HistoryDashboard today={today} plans={plans} getDay={getDay} ingredients={ingredients} profile={profile} />}
+        {toast && <Toast text={toast} onDone={clearToast} />}
       </main>
+    </MealInfoContext.Provider>
     </MealIconContext.Provider>
   )
 }

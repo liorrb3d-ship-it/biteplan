@@ -45,3 +45,9 @@ body {
     height: 1.25rem;
   }
 }
+
+/* Duotone icons: body shapes take a soft tint of the glyph color. */
+.bp-fill {
+  fill: currentColor;
+  fill-opacity: 0.2;
+}
