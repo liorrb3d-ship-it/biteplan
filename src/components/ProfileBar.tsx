@@ -7,12 +7,14 @@ interface Props {
   onProfileChange: (p: UserProfile) => void
   /** Planned totals of the day picked in the planner. */
   totals: Nutrition
+  /** Totals of that day's meals marked "היה טעים". */
+  eaten: Nutrition
   /** "היום" / "מחר" / "מחרתיים": which day the totals belong to. */
   dayLabel: string
 }
 
 export default function ProfileBar(props: Props) {
-  const { profile, onProfileChange, totals, dayLabel } = props
+  const { profile, onProfileChange, totals, eaten, dayLabel } = props
   const target = profile.proteinTarget
   const carbsTarget = profile.carbsTarget ?? DEFAULT_PROFILE.carbsTarget
   const targets: [string, number, string, number, (n: number) => void][] = [
@@ -45,8 +47,8 @@ export default function ProfileBar(props: Props) {
       </div>
 
       <div className="mt-4 space-y-3">
-        <MacroProgress label="חלבון" current={totals.protein} target={target} barClass="bg-emerald-500" />
-        <MacroProgress label="פחמימות" current={totals.carbs} target={carbsTarget} barClass="bg-amber-400" />
+        <MacroProgress label="חלבון" current={totals.protein} eaten={eaten.protein} target={target} barClass="bg-emerald-500" plannedClass="bg-emerald-200 dark:bg-emerald-900" />
+        <MacroProgress label="פחמימות" current={totals.carbs} eaten={eaten.carbs} target={carbsTarget} barClass="bg-amber-400" plannedClass="bg-amber-200 dark:bg-amber-900" />
       </div>
     </section>
   )

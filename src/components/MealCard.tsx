@@ -1,10 +1,11 @@
 import { useDraggable, useDroppable } from '@dnd-kit/core'
-import { Check, Copy, GripVertical, X } from 'lucide-react'
+import { Check, Copy, GripVertical, Smile, X } from 'lucide-react'
 import type { KeyboardEvent, ReactNode, SyntheticEvent } from 'react'
-import { useMealIcon } from '../hooks/useMealIcon'
+import { useMealInfo } from '../hooks/useMealInfo'
 import type { MealRef } from '../hooks/usePlans'
 import type { MealType, PlannedMeal } from '../types'
 import { dragClock } from '../utils/dndSensors'
+import IconBadge from './IconBadge'
 
 /** Keeps taps on card buttons from starting a drag or opening the details. */
 const stop = (e: SyntheticEvent) => e.stopPropagation()
@@ -17,9 +18,9 @@ interface BodyProps {
   children?: ReactNode
 }
 
-/** Static meal card body (dish name only; details live in the modal), also used inside the drag overlay. */
+/** Static meal card body (icon, name with quantity, macros), also used inside the drag overlay. */
 export function MealCardBody({ meal, dragging, children }: BodyProps) {
-  const icon = useMealIcon()(meal)
+  const info = useMealInfo()(meal)
   return (
     <div
       className={`flex items-center gap-2 rounded-xl px-2 py-1.5 text-sm ring-1 ${
@@ -39,13 +40,20 @@ export function MealCardBody({ meal, dragging, children }: BodyProps) {
         <GripVertical className="size-5" aria-hidden />
       </span>
       <button type="button" tabIndex={dragging ? -1 : 0} onKeyDown={stopKeys} className="min-w-0 flex-1 cursor-pointer text-start" title="הצג פרטים">
-        <div className="truncate py-1 font-medium">
-          <span aria-hidden className="me-1">{icon}</span>
-          {meal.title ?? 'ארוחה'}
-        </div>
-        {meal.eaten && (
-          <span className="-mt-1 mb-0.5 inline-block rounded-full bg-emerald-600 px-1.5 text-[11px] font-semibold text-white dark:bg-emerald-700">היה טעים ✓</span>
-        )}
+        <span className="flex items-center gap-2 py-0.5">
+          <IconBadge icon={info.icon} size="sm" />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate font-medium">{info.title}</span>
+            <span className="flex flex-wrap items-center gap-x-1.5 text-[11px] leading-4 text-slate-500 tabular-nums dark:text-slate-400">
+              <span className="whitespace-nowrap">חלבון {info.n.protein} · פחמ' {info.n.carbs}</span>
+              {meal.eaten && (
+                <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-600 px-1.5 font-semibold text-white dark:bg-emerald-700">
+                  <Check className="size-3" strokeWidth={2.5} aria-hidden /> היה טעים
+                </span>
+              )}
+            </span>
+          </span>
+        </span>
       </button>
       {children}
     </div>
@@ -60,7 +68,7 @@ interface Props {
   meal: PlannedMeal
   onRemove: (date: string, slot: MealType, mealId: string) => void
   onCopy: (meal: PlannedMeal) => void
-  onOpen: (meal: PlannedMeal) => void
+  onOpen: (meal: PlannedMeal, date: string, slot: MealType) => void
   onToggleEaten: (date: string, slot: MealType, mealId: string) => void
   copied: boolean
 }
@@ -76,7 +84,7 @@ export default function MealCard({ date, slot, meal, onRemove, onCopy, onOpen, o
   }
   const swapTarget = drop.isOver && !drag.isDragging
   // A drop can end with a click on the card; only a plain tap/click opens the details.
-  const open = () => !drag.isDragging && Date.now() - dragClock.endedAt > 350 && onOpen(meal)
+  const open = () => !drag.isDragging && Date.now() - dragClock.endedAt > 350 && onOpen(meal, date, slot)
 
   return (
     <li
@@ -95,10 +103,10 @@ export default function MealCard({ date, slot, meal, onRemove, onCopy, onOpen, o
             onClick={() => onToggleEaten(date, slot, meal.id)}
             aria-pressed={!!meal.eaten}
             className={`${ACTION} ${meal.eaten ? 'bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-emerald-700 dark:text-white dark:hover:bg-emerald-600' : 'hover:text-emerald-700 dark:hover:text-emerald-300'}`}
-            title={meal.eaten ? 'היה טעים ✓ (לחצו לביטול)' : 'היה טעים 😋 – סמנו שאכלתם'}
+            title={meal.eaten ? 'היה טעים (לחצו לביטול)' : 'היה טעים – סמנו שאכלתם'}
             aria-label={meal.eaten ? 'בטל סימון היה טעים' : 'סמן היה טעים'}
           >
-            {meal.eaten ? <Check className="size-4" /> : <span aria-hidden className="text-base leading-none">😋</span>}
+            {meal.eaten ? <Check className="size-4" strokeWidth={2.25} /> : <Smile className="size-4" strokeWidth={1.75} />}
             <span className="hidden sm:inline">היה טעים</span>
           </button>
           <button

@@ -1,6 +1,7 @@
 import { Plus } from 'lucide-react'
 import type { MedDraft } from '../hooks/useMeds'
 import { MED_PRESETS } from '../utils/meds'
+import { Glyph } from './IconBadge'
 
 interface Props {
   /** Names already on the list; their chips are hidden. */
@@ -25,7 +26,7 @@ export default function MedPresets({ names, onAdd }: Props) {
           className="flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1.5 text-sm text-emerald-800 ring-1 ring-emerald-200 transition-colors hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-200 dark:ring-emerald-800 dark:hover:bg-emerald-900/60"
         >
           <Plus className="size-3.5" aria-hidden />
-          <span aria-hidden>{p.icon}</span> {p.name}
+          <Glyph icon={p.icon} className="size-4" /> {p.name}
           <span className="text-xs text-emerald-700/80 dark:text-emerald-300/80">· {p.dose}</span>
         </button>
       ))}

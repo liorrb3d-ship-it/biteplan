@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react'
+import { Plus, Popcorn } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { SNACK_CATEGORY, SNACK_LABEL, type ActiveFilters, type Ingredient, type PlannedMeal } from '../types'
 import { matchesFilters, nutritionFor, sumNutrition } from '../utils/calculations'
@@ -49,7 +49,7 @@ export default function IngredientPickList({ ingredients, filters, query, onAdd,
               snacksOnly ? 'bg-amber-500 text-white ring-amber-500' : 'bg-white text-slate-700 ring-slate-300 dark:bg-slate-900 dark:text-slate-200 dark:ring-slate-600'
             }`}
           >
-            🍿 {SNACK_LABEL}
+            <Popcorn className="me-1 inline size-4 align-[-0.2em]" strokeWidth={1.75} aria-hidden />{SNACK_LABEL}
           </button>
         </li>
         {heading && list.length > 0 && <li className="pt-2 text-xs font-semibold text-slate-500 dark:text-slate-400">{heading}</li>}

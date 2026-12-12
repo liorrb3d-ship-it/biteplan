@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { fmt1, MAX_COUNT, stepOf, type CounterDef } from '../utils/trackers'
 import CountInput from './CountInput'
 import SmokeLimitBar from './SmokeLimitBar'
+import IconBadge from './IconBadge'
 
 interface Props {
   def: CounterDef<string>
@@ -23,7 +24,7 @@ export default function SmokeRow({ def, count, limit, onBump, onSet, children }:
   return (
     <section className="rounded-2xl bg-white p-3 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700" aria-label={def.label}>
       <div className="flex items-center gap-3">
-        <span aria-hidden className="text-3xl">{def.icon}</span>
+        <IconBadge icon={def.icon} size="lg" />
         <div className="min-w-0 flex-1">
           <h3 className="font-semibold">{def.label}</h3>
           <p className="text-sm text-slate-600 dark:text-slate-300" aria-live="polite">

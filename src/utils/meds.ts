@@ -1,4 +1,6 @@
 /** Medications & supplements. Private health data: kept only in this device's localStorage (and backups), never shared. */
+import { MED_ICON_KEYS } from '../icons/registry'
+
 export type MedTime = 'morning' | 'noon' | 'evening'
 
 export interface MedItem {
@@ -21,19 +23,20 @@ export const MEDS_KEY = 'biteplan.meds'
 export const MED_LOG_KEY = 'biteplan.medLog'
 
 export const MED_TIMES: [MedTime, string, string][] = [
-  ['morning', 'בוקר', '🌅'],
-  ['noon', 'צהריים', '☀️'],
-  ['evening', 'ערב', '🌙'],
+  ['morning', 'בוקר', 'sunrise'],
+  ['noon', 'צהריים', 'sun'],
+  ['evening', 'ערב', 'moon'],
 ]
 export const MED_TIME_LABEL = Object.fromEntries(MED_TIMES.map(([k, l]) => [k, l])) as Record<MedTime, string>
 
 /** Quick-add chips in the add form; a chip hides while an item with that name is on the list. */
 export const MED_PRESETS: { name: string; dose: string; icon: string }[] = [
-  { name: 'קריאטין', dose: '5 גרם', icon: '💪' },
-  { name: 'מגנזיום', dose: 'טבליה', icon: '💊' },
+  { name: 'קריאטין', dose: '5 גרם', icon: 'dumbbell' },
+  { name: 'מגנזיום', dose: 'טבליה', icon: 'pill' },
 ]
 
-export const MED_ICONS = ['💊', '💉', '🧴', '🩹', '🫙', '🧪', '🌿', '🐟', '☀️', '🍊', '🦴', '💪', '🧠', '❤️', '🩸', '🌙', '🥛', '🍵']
+/** Themed icons offered for meds and supplements. */
+export const MED_ICONS = MED_ICON_KEYS
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
 const str = (v: unknown) => (typeof v === 'string' ? v : '')
@@ -46,7 +49,7 @@ export function readMeds(raw: unknown, today: string): MedItem[] {
     const name = str(m.name).trim()
     if (!id || !name) return []
     const time = MED_TIMES.some(([k]) => k === m.time) ? (m.time as MedTime) : undefined
-    const item: MedItem = { id, name, icon: str(m.icon) || '💊', since: str(m.since) || today }
+    const item: MedItem = { id, name, icon: str(m.icon) || 'pill', since: str(m.since) || today }
     if (str(m.dose)) item.dose = str(m.dose)
     if (time) item.time = time
     if (str(m.archivedOn)) item.archivedOn = str(m.archivedOn)

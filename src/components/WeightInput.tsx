@@ -1,3 +1,4 @@
+import { Scale } from 'lucide-react'
 import { useState } from 'react'
 import { MAX_WEIGHT, MIN_WEIGHT, validWeight } from '../utils/journal'
 
@@ -19,8 +20,8 @@ export default function WeightInput({ value, onChange }: Props) {
   }
   return (
     <label className="flex flex-wrap items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700">
-      <span className="font-semibold">
-        <span aria-hidden>⚖️</span> משקל
+      <span className="inline-flex items-center gap-1.5 font-semibold">
+        <Scale className="size-5 text-sky-600 dark:text-sky-400" strokeWidth={1.75} aria-hidden /> משקל
       </span>
       <span className="flex items-center gap-2">
         <input

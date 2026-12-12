@@ -18,14 +18,15 @@ interface Props {
   onClose: () => void
 }
 
+/** Single ingredients first (the default), recipes second. */
 const TABS = [
-  ['recipes', 'מתכונים'],
   ['items', 'מצרכים בודדים'],
+  ['recipes', 'מתכונים'],
 ] as const
 
 /**
- * Sheet opened from a slot's "+". With an empty search: recipes for this slot's meal kind (A-Z), and for snack
- * slots a "מצרכים בודדים" tab. Typing searches every recipe and ingredient, whatever the meal kind.
+ * "הוסף ארוחה" sheet opened from a slot's "+". With an empty search: a "מצרכים בודדים" tab (default, with quantities)
+ * and a "מתכונים" tab (this slot's meal kind, A-Z). Typing searches every recipe and ingredient, whatever the meal kind.
  * The active diet filters always apply.
  */
 export default function QuickAddPicker({ slot, dayName, recipes, ingredients, filters, onPick, onPickItems, onClose }: Props) {
@@ -33,8 +34,8 @@ export default function QuickAddPicker({ slot, dayName, recipes, ingredients, fi
   const q = query.trim()
   const searching = q !== ''
   const kind = slotKind(slot)
-  const [tab, setTab] = useState<(typeof TABS)[number][0]>('recipes')
-  const items = !searching && kind === 'snack' && tab === 'items'
+  const [tab, setTab] = useState<(typeof TABS)[number][0]>('items')
+  const items = !searching && tab === 'items'
   const active = (Object.keys(filters) as DietTag[]).filter((t) => filters[t])
 
   useEffect(() => {
@@ -65,7 +66,7 @@ export default function QuickAddPicker({ slot, dayName, recipes, ingredients, fi
           </button>
         </header>
         <div className="space-y-2 border-b border-slate-100 dark:border-slate-800 p-3 text-sm">
-          {kind === 'snack' && !searching && (
+          {!searching && (
             <div className="grid grid-cols-2 rounded-lg bg-slate-100 dark:bg-slate-800 p-0.5" role="tablist" aria-label="סוג הוספה">
               {TABS.map(([t, label]) => (
                 <button

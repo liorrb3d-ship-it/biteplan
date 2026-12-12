@@ -2,10 +2,8 @@ import { Pencil, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { RecipeDraft } from '../hooks/useRecipeLibrary'
 import type { ActiveFilters, Ingredient, PlannedMeal, Recipe } from '../types'
-import { mealNutrition, recipeItems } from '../utils/calculations'
-import { useMealIcon } from '../hooks/useMealIcon'
-import { ingredientIcon } from '../utils/icons'
-import { formatAmount } from '../utils/units'
+import { recipeItems } from '../utils/calculations'
+import MealItemsView from './MealItemsView'
 import RecipeDetails from './RecipeDetails'
 import RecipeForm from './RecipeForm'
 
@@ -17,6 +15,8 @@ interface Props {
   onClose: () => void
   /** Saves an edit of the meal's recipe (built-in recipes get an edited copy). */
   onSaveRecipe: (draft: RecipeDraft) => void
+  /** Sets the unit count of a single-ingredient meal. */
+  onSetQty?: (qty: number) => void
 }
 
 /** Recipe view of a planned meal: the planned (per-serving) amounts on top of the recipe's prep time, tags and steps. */
@@ -26,51 +26,8 @@ function plannedRecipe(meal: PlannedMeal, recipes: Recipe[]): Recipe | null {
   return { ...r, title: meal.title ?? r.title, servings: 1, ingredients: meal.items ?? recipeItems(r), nutrition: meal.nutrition }
 }
 
-/** Simple view for a meal without a recipe (a single ingredient, or a recipe that was deleted). */
-function MealItems({ meal, ingredients }: { meal: PlannedMeal; ingredients: Ingredient[] }) {
-  const n = mealNutrition(meal, ingredients)
-  const byId = new Map(ingredients.map((i) => [i.id, i]))
-  const items = meal.items ?? []
-  const icon = useMealIcon()(meal)
-  return (
-    <>
-      <h3 className="font-semibold">
-        <span aria-hidden className="me-1">{icon}</span>
-        {meal.title ?? 'ארוחה'}
-      </h3>
-      <dl className="grid grid-cols-3 gap-2 text-center text-sm">
-        {(
-          [
-            ['חלבון', `${n.protein} ג'`],
-            ['פחמימות', `${n.carbs} ג'`],
-            ['קלוריות', `${n.calories}`],
-          ] as const
-        ).map(([label, v]) => (
-          <div key={label} className="rounded-lg bg-slate-50 dark:bg-slate-950 p-2 ring-1 ring-slate-200 dark:ring-slate-700">
-            <dt className="text-xs text-slate-500 dark:text-slate-400">{label}</dt>
-            <dd className="font-semibold">{v}</dd>
-          </div>
-        ))}
-      </dl>
-      {items.length > 0 && (
-        <ul className="list-disc ps-5 text-sm text-slate-700 dark:text-slate-200">
-          {items.map((it) => {
-            const ing = byId.get(it.ingredientId)
-            return (
-              <li key={it.ingredientId}>
-                {ing && <span aria-hidden className="me-1">{ingredientIcon(ing)}</span>}
-                {ing?.nameHe ?? it.ingredientId} · {formatAmount(ing, it.amount)}
-              </li>
-            )
-          })}
-        </ul>
-      )}
-    </>
-  )
-}
-
 /** Modal with the full details of a planned meal. Closes on ×, backdrop click or Escape. */
-export default function MealDetailsModal({ meal, recipes, ingredients, filters, onClose, onSaveRecipe }: Props) {
+export default function MealDetailsModal({ meal, recipes, ingredients, filters, onClose, onSaveRecipe, onSetQty }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null)
   const recipe = plannedRecipe(meal, recipes)
   const source = meal.recipeId ? recipes.find((x) => x.id === meal.recipeId) : undefined
@@ -138,7 +95,7 @@ export default function MealDetailsModal({ meal, recipes, ingredients, filters, 
               }
             />
           ) : (
-            <MealItems meal={meal} ingredients={ingredients} />
+            <MealItemsView meal={meal} ingredients={ingredients} onSetQty={onSetQty} />
           )}
         </div>
       </div>

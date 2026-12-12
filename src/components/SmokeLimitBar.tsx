@@ -1,4 +1,5 @@
 import { fmt1 } from '../utils/trackers'
+import { Check, TriangleAlert } from 'lucide-react'
 
 interface Props {
   label: string
@@ -11,12 +12,12 @@ export default function SmokeLimitBar({ label, count, limit }: Props) {
   const over = count > limit
   const pct = limit > 0 ? Math.min(100, (count / limit) * 100) : count > 0 ? 100 : 0
   const status = over
-    ? `⚠️ חריגה של ${fmt1(count - limit)} מהמגבלה`
+    ? `חריגה של ${fmt1(count - limit)} מהמגבלה`
     : count === limit
       ? limit === 0
-        ? '✓ ללא עישון'
-        : '✓ בדיוק במגבלה'
-      : `✓ נותרו ${fmt1(limit - count)} עד המגבלה`
+        ? 'ללא עישון'
+        : 'בדיוק במגבלה'
+      : `נותרו ${fmt1(limit - count)} עד המגבלה`
   return (
     <div className="mt-3">
       <div
@@ -29,7 +30,8 @@ export default function SmokeLimitBar({ label, count, limit }: Props) {
       >
         <div className={`h-full rounded-full transition-all ${over ? 'bg-rose-500' : 'bg-emerald-500'}`} style={{ width: `${pct}%` }} />
       </div>
-      <p className={`mt-1 text-xs font-medium ${over ? 'text-rose-700 dark:text-rose-400' : 'text-emerald-700 dark:text-emerald-400'}`} aria-live="polite">
+      <p className={`mt-1 flex items-center gap-1 text-xs font-medium ${over ? 'text-rose-700 dark:text-rose-400' : 'text-emerald-700 dark:text-emerald-400'}`} aria-live="polite">
+        {over ? <TriangleAlert className="size-3.5" strokeWidth={2} aria-hidden /> : <Check className="size-3.5" strokeWidth={2.25} aria-hidden />}
         {status}
       </p>
     </div>

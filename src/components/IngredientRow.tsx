@@ -3,6 +3,7 @@ import { TAG_LABELS, type Ingredient } from '../types'
 import { nutritionFor } from '../utils/calculations'
 import { ingredientIcon } from '../utils/icons'
 import { isCounted } from '../utils/units'
+import IconBadge from './IconBadge'
 
 interface Props {
   item: Ingredient
@@ -32,7 +33,7 @@ export default function IngredientRow({ item, onToggleStock, onToggleStaple, onE
           aria-label={`${item.nameHe} במלאי`}
         />
         <span className="font-medium">
-          <span aria-hidden className="me-1 text-lg">{ingredientIcon(item)}</span>
+          <IconBadge icon={ingredientIcon(item)} size="sm" className="me-1.5 align-middle" />
           {item.nameHe}
         </span>
       </label>

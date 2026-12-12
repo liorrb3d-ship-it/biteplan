@@ -1,4 +1,6 @@
-import { SCALE_FACES, SCALE_WORDS, type RatingDef } from '../utils/journal'
+import { SCALE_WORDS, type RatingDef } from '../utils/journal'
+import { Glyph } from './IconBadge'
+import ScaleFace from './ScaleFace'
 
 interface Props {
   def: RatingDef
@@ -14,13 +16,13 @@ export default function RatingField({ def, value, note, onRate, onNote }: Props)
     <fieldset className="space-y-2 rounded-2xl bg-white p-3 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700">
       <legend className="sr-only">{def.label}</legend>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="font-semibold" aria-hidden>
-          {def.icon} {def.label}
+        <span className="flex items-center gap-1.5 font-semibold" aria-hidden>
+          <Glyph icon={def.icon} className="size-5" /> {def.label}
         </span>
         <span className="text-xs text-slate-500 dark:text-slate-400">{value ? `${value}/5 · ${SCALE_WORDS[value - 1]}` : 'לא דורג'}</span>
       </div>
       <div className="grid grid-cols-5 gap-1.5" role="radiogroup" aria-label={def.label}>
-        {SCALE_FACES.map((face, i) => {
+        {SCALE_WORDS.map((_, i) => {
           const n = i + 1
           const on = value === n
           return (
@@ -37,7 +39,7 @@ export default function RatingField({ def, value, note, onRate, onNote }: Props)
                   : 'ring-slate-200 hover:bg-slate-100 dark:ring-slate-700 dark:hover:bg-slate-800'
               }`}
             >
-              <span aria-hidden>{face}</span>
+              <ScaleFace value={n} className={on ? 'size-7' : 'size-6'} />
               <span className="text-[11px] font-medium text-slate-600 tabular-nums dark:text-slate-300">{n}</span>
             </button>
           )

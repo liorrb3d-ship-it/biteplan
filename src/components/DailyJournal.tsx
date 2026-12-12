@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { Check, NotebookPen } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useJournal } from '../hooks/useJournal'
 import { RATINGS, type JournalEntry, type RatingKey } from '../utils/journal'
@@ -42,8 +42,8 @@ export default function DailyJournal({ today }: { today: string }) {
         <RatingField key={r.key} def={r} value={entry.ratings?.[r.key]} note={entry.notes?.[r.key]} onRate={(v) => rate(r.key, v)} onNote={(t) => note(r.key, t)} />
       ))}
       <label className="block space-y-2 rounded-2xl bg-white p-3 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700">
-        <span className="font-semibold">
-          <span aria-hidden>📝</span> סיכום והערות יומיות
+        <span className="flex items-center gap-1.5 font-semibold">
+          <NotebookPen className="size-5 text-emerald-600 dark:text-emerald-400" strokeWidth={1.75} aria-hidden /> סיכום והערות יומיות
         </span>
         <textarea
           value={entry.text ?? ''}

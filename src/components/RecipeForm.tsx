@@ -30,7 +30,7 @@ const toInput = (r: Recipe | undefined, ingredients: Ingredient[]): MacroInput =
 /** Create or edit a recipe. Macros are summed from the ingredients unless typed in. */
 export default function RecipeForm({ ingredients, initial, onSave, onCancel }: Props) {
   const [title, setTitle] = useState(initial?.title ?? '')
-  const [icon, setIcon] = useState(initial ? recipeIcon(initial) : '🍽️')
+  const [icon, setIcon] = useState(initial ? recipeIcon(initial) : 'plate')
   const [meals, setMeals] = useState<RecipeMeal[]>(initial ? recipeMeals(initial) : ['lunch'])
   const [prep, setPrep] = useState(initial?.prepTimeMinutes ?? 15)
   const [servings, setServings] = useState(initial?.servings ?? 1)

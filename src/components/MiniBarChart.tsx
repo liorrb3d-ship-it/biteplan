@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { formatDay } from '../utils/dates'
 import { shortDate } from '../utils/history'
 import { average, BAR_FILL, fmt1, type CounterDef } from '../utils/trackers'
+import IconBadge from './IconBadge'
 
 interface Props {
   title: string
@@ -17,6 +18,8 @@ interface Props {
   extra?: (value: number) => string
   /** Optional per-day totals (e.g. items scheduled): drawn as a pale bar behind each value, read as "value/total". */
   totals?: number[]
+  /** Average over days with a value only (days with nothing logged are left out). */
+  skipEmpty?: boolean
 }
 
 const W = 320
@@ -29,7 +32,7 @@ const PLOT = H - TOP - BOTTOM
  * One series as daily bars (small multiples keep one scale per chart). RTL: the newest day is on the left.
  * Tap a day to read its value; an optional dashed line marks the daily goal. A hidden table is the text alternative.
  */
-export default function MiniBarChart({ title, icon, unit, color, dates, values, goal, limit, extra, totals }: Props) {
+export default function MiniBarChart({ title, icon, unit, color, dates, values, goal, limit, extra, totals, skipEmpty }: Props) {
   const n = dates.length
   const [picked, setPicked] = useState<number | null>(null)
   const sel = picked !== null && picked < n ? picked : n - 1
@@ -39,7 +42,7 @@ export default function MiniBarChart({ title, icon, unit, color, dates, values, 
   const barW = Math.max(1, step - gap)
   const x = (i: number) => W - (i + 1) * step + gap / 2
   const y = (v: number) => TOP + PLOT - (v / max) * PLOT
-  const avg = average(values)
+  const avg = average(skipEmpty ? values.filter((v) => v > 0) : values)
   const daysMet = goal ? values.filter((v) => v >= goal).length : 0
   const daysWithin = limit !== undefined ? values.filter((v) => v <= limit).length : 0
   const line = goal || limit
@@ -53,7 +56,7 @@ export default function MiniBarChart({ title, icon, unit, color, dates, values, 
     <figure className="rounded-2xl bg-white p-3 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700">
       <figcaption className="flex flex-wrap items-baseline justify-between gap-x-2 text-sm">
         <span className="font-semibold">
-          <span aria-hidden>{icon}</span> {title}
+          <span className="inline-flex items-center gap-1.5"><IconBadge icon={icon} size="xs" /> {title}</span>
         </span>
         <span className="text-xs text-slate-500 dark:text-slate-400">
           {totals
@@ -87,6 +90,11 @@ export default function MiniBarChart({ title, icon, unit, color, dates, values, 
         })}
         {line !== undefined && (line > 0 || limit !== undefined) ? (
           <line x1={0} x2={W} y1={y(line)} y2={y(line)} strokeDasharray="4 3" strokeWidth={1.5} className="pointer-events-none stroke-slate-500 dark:stroke-slate-300" />
+        ) : null}
+        {goal ? (
+          <text x={W - 2} y={Math.max(9, y(goal) - 3)} textAnchor="end" fontSize={9} fontWeight={600} className="pointer-events-none fill-slate-600 dark:fill-slate-300">
+            {`יעד ${goal}`}
+          </text>
         ) : null}
         <text x={W - 2} y={H - 4} textAnchor="end" fontSize={10} className="fill-slate-500 dark:fill-slate-400">
           {shortDate(dates[0])}

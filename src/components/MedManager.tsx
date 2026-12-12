@@ -4,6 +4,7 @@ import type { MedDraft } from '../hooks/useMeds'
 import { MED_TIME_LABEL, type MedItem } from '../utils/meds'
 import MedForm from './MedForm'
 import MedPresets from './MedPresets'
+import IconBadge from './IconBadge'
 
 interface Props {
   /** Items still on the list (not deleted). */
@@ -40,7 +41,7 @@ export default function MedManager({ items, onAdd, onUpdate, onRemove }: Props) 
               </li>
             ) : (
               <li key={m.id} className="flex items-center gap-2 py-2">
-                <span aria-hidden className="text-2xl">{m.icon}</span>
+                <IconBadge icon={m.icon} size="md" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-medium">{m.name}</span>
                   <span className="text-xs text-slate-500 dark:text-slate-400">{[m.dose, m.time && MED_TIME_LABEL[m.time]].filter(Boolean).join(' · ') || '—'}</span>

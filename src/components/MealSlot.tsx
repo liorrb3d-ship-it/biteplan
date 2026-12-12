@@ -3,7 +3,10 @@ import { ClipboardPaste, Plus } from 'lucide-react'
 import type { MealRef } from '../hooks/usePlans'
 import type { MealType, PlannedMeal } from '../types'
 import { MEAL_LABELS } from '../types'
-import { SLOT_STYLE as style } from '../utils/slotStyles'
+import { useMealInfo } from '../hooks/useMealInfo'
+import { sumNutrition } from '../utils/calculations'
+import { SLOT_ICON, SLOT_STYLE as style } from '../utils/slotStyles'
+import IconBadge from './IconBadge'
 import MealCard from './MealCard'
 
 /** Planner callbacks shared by every slot. */
@@ -11,7 +14,7 @@ export interface SlotActions {
   onRemove: (date: string, slot: MealType, mealId: string) => void
   onCopy: (meal: PlannedMeal) => void
   /** Opens the meal details modal. */
-  onOpen: (meal: PlannedMeal) => void
+  onOpen: (meal: PlannedMeal, date: string, slot: MealType) => void
   /** "היה טעים" toggle. */
   onToggleEaten: (date: string, slot: MealType, mealId: string) => void
   /** The copied meal, if any; enables "paste" on every slot. */
@@ -34,6 +37,9 @@ export default function MealSlot({ date, slot, meals, actions }: Props) {
   const ref: MealRef = { date, slot }
   const { setNodeRef, isOver } = useDroppable({ id: `slot:${date}:${slot}`, data: ref })
   const { clip, onPaste, onQuickAdd } = actions
+  const info = useMealInfo()
+  const sub = sumNutrition(meals.map((m) => info(m).n))
+  const eaten = sumNutrition(meals.filter((m) => m.eaten).map((m) => info(m).n))
 
   return (
     <div
@@ -41,8 +47,19 @@ export default function MealSlot({ date, slot, meals, actions }: Props) {
       data-slot={`${date}:${slot}`}
       className={`rounded-xl p-2 transition-shadow ${style.box} ${isOver ? 'shadow-lg outline-3 outline-offset-1 outline-amber-400' : ''}`}
     >
-      <h4 className={`mb-1.5 flex items-center gap-1 text-sm font-bold ${style.head}`}>
-        <span className="me-auto">{MEAL_LABELS[slot]}</span>
+      <h4 className={`mb-1.5 flex items-center gap-1.5 text-sm font-bold ${style.head}`}>
+        <IconBadge icon={SLOT_ICON[slot]} size="sm" />
+        <span className="me-auto min-w-0">
+          <span className="block truncate">{MEAL_LABELS[slot]}</span>
+          {meals.length > 0 && (
+            <span className="block text-[11px] font-medium text-slate-500 tabular-nums dark:text-slate-400">
+              חלבון {sub.protein} · פחמ' {sub.carbs}
+              {meals.some((m) => m.eaten) && (
+                <span className="text-emerald-700 dark:text-emerald-400"> · נאכל {eaten.protein} / {eaten.carbs}</span>
+              )}
+            </span>
+          )}
+        </span>
         {clip && (
           <button
             type="button"

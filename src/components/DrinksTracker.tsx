@@ -1,4 +1,4 @@
-import { Target } from 'lucide-react'
+import { PartyPopper, Target } from 'lucide-react'
 import { useState } from 'react'
 import { useDailyCounts } from '../hooks/useDailyCounts'
 import { useLocalStorage } from '../hooks/useLocalStorage'
@@ -47,7 +47,7 @@ export default function DrinksTracker({ today }: { today: string }) {
       )}
       <DateSwitcher date={day} today={today} onChange={setDate} />
       <p className="text-center text-sm text-slate-600 dark:text-slate-300">
-        {withGoal > 0 && (met === withGoal ? '🎉 כל היעדים הושגו' : `הושגו ${met} מתוך ${withGoal} יעדים`)}
+        {withGoal > 0 && (met === withGoal ? <><PartyPopper className="me-1 inline size-4 align-[-0.2em] text-emerald-600 dark:text-emerald-400" strokeWidth={1.75} aria-hidden />כל היעדים הושגו</> : `הושגו ${met} מתוך ${withGoal} יעדים`)}
         {withGoal > 0 && ' • '}
         <span className="tabular-nums">סה"כ {formatVolume(totalMl)}</span>
       </p>

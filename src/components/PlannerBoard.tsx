@@ -4,6 +4,7 @@ import { type ActiveFilters, type DayPlan, type Ingredient, type MealType, type 
 import { VIEW_OFFSET, type PlannerView, type Recipe } from '../types'
 import type { RecipeDraft } from '../hooks/useRecipeLibrary'
 import { recipeToMeal } from '../utils/calculations'
+import { pickToMeal, singleItem } from '../utils/singleItems'
 import { addDaysISO, dayHeader } from '../utils/dates'
 import { menuText } from '../utils/shareMenu'
 import DayCard from './DayCard'
@@ -30,24 +31,27 @@ interface Props {
   onAdd: (date: string, slot: MealType, meal: Omit<PlannedMeal, 'id'>) => void
   onRemove: (date: string, slot: MealType, mealId: string) => void
   onToggleEaten: (date: string, slot: MealType, mealId: string) => void
+  onUpdateMeal: (date: string, slot: MealType, mealId: string, meal: Omit<PlannedMeal, 'id'>) => void
 }
 
 export default function PlannerBoard(props: Props) {
-  const { today, view, onViewChange, getDay, ingredients, recipes, filters, onSaveRecipe, onAdd, onRemove, onToggleEaten } = props
+  const { today, view, onViewChange, getDay, ingredients, recipes, filters, onSaveRecipe, onAdd, onRemove, onToggleEaten, onUpdateMeal } = props
   const [clip, setClip] = useState<PlannedMeal | null>(null)
-  const [viewing, setViewing] = useState<PlannedMeal | null>(null)
+  const [open, setOpen] = useState<{ id: string; date: string; slot: MealType } | null>(null)
   const [picking, setPicking] = useState<{ date: string; slot: MealType } | null>(null)
 
   const threeDays = [0, 1, 2].map((n) => addDaysISO(today, n))
   const date = addDaysISO(today, VIEW_OFFSET[view] ?? 0)
-  const closeDetails = useCallback(() => setViewing(null), [])
+  const closeDetails = useCallback(() => setOpen(null), [])
+  // The open meal is read live from the plan, so quantity edits and recipe saves show at once.
+  const viewing = open && getDay(open.date).meals[open.slot].find((m) => m.id === open.id)
   const textFor = (ds: string[]) => () => menuText(ds.map(getDay), today, ingredients)
   const actions: SlotActions = {
     onRemove,
     onToggleEaten,
     clip,
     onCopy: (m) => setClip((c) => (c?.id === m.id ? null : m)),
-    onOpen: setViewing,
+    onOpen: (m, date, slot) => setOpen({ id: m.id, date, slot }),
     onPaste: (date, slot) => clip && onAdd(date, slot, clip),
     onQuickAdd: (date, slot) => setPicking({ date, slot }),
   }
@@ -94,9 +98,10 @@ export default function PlannerBoard(props: Props) {
           ingredients={ingredients}
           filters={filters}
           onClose={closeDetails}
-          onSaveRecipe={(draft) => {
-            const r = onSaveRecipe(draft)
-            setViewing((v) => v && { ...recipeToMeal(r), id: v.id })
+          onSaveRecipe={onSaveRecipe}
+          onSetQty={(qty) => {
+            const si = open && singleItem(viewing, ingredients)
+            if (si) onUpdateMeal(open.date, open.slot, viewing.id, pickToMeal(si.ing, { qty, mode: 'unit' }))
           }}
         />
       )}

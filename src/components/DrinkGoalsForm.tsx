@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type FormEvent, type ReactNode } from 'react'
 import { cupOf, DEFAULT_CUP_SIZES, DEFAULT_DRINK_GOALS, DRINKS, goalOf, MAX_CUP_ML, type CupSizes, type DrinkGoals } from '../utils/trackers'
+import { Glyph } from './IconBadge'
 
 interface Props {
   goals: DrinkGoals
@@ -26,7 +27,7 @@ export default function DrinkGoalsForm({ goals, cups, onSave, onCancel }: Props)
     }
     onSave(out, ml)
   }
-  const field = (name: string, label: string, min: number, max: number) => (
+  const field = (name: string, label: ReactNode, min: number, max: number) => (
     <label key={name} className="flex flex-col gap-0.5 text-xs text-slate-600 dark:text-slate-300">
       {label}
       <input type="number" inputMode="numeric" min={min} max={max} step={1} required value={draft[name]} onChange={(e) => setDraft((g) => ({ ...g, [name]: e.target.value }))} className={INPUT} />
@@ -35,9 +36,9 @@ export default function DrinkGoalsForm({ goals, cups, onSave, onCancel }: Props)
   return (
     <form onSubmit={submit} className="space-y-3 rounded-2xl bg-emerald-50/60 p-3 ring-1 ring-emerald-200 dark:bg-emerald-950/30 dark:ring-emerald-800">
       <h3 className="text-sm font-semibold">יעדים יומיים (כוסות)</h3>
-      <div className="flex flex-wrap gap-3">{DRINKS.map((d) => field(d.key, `${d.icon} ${d.label}`, 0, 40))}</div>
+      <div className="flex flex-wrap gap-3">{DRINKS.map((d) => field(d.key, <span className="inline-flex items-center gap-1"><Glyph icon={d.icon} className="size-4" /> {d.label}</span>, 0, 40))}</div>
       <h3 className="text-sm font-semibold">גודל כוס (מ"ל)</h3>
-      <div className="flex flex-wrap gap-3">{DRINKS.map((d) => field(`${d.key}Ml`, `${d.icon} ${d.label}`, 1, MAX_CUP_ML))}</div>
+      <div className="flex flex-wrap gap-3">{DRINKS.map((d) => field(`${d.key}Ml`, <span className="inline-flex items-center gap-1"><Glyph icon={d.icon} className="size-4" /> {d.label}</span>, 1, MAX_CUP_ML))}</div>
       <div className="flex gap-2">
         <button type="submit" className="rounded-lg bg-emerald-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-emerald-700">
           שמור

@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { formatDay } from '../utils/dates'
 import { fmt1, average } from '../utils/trackers'
-import { RATINGS, SCALE_FACES, type Journal } from '../utils/journal'
+import { ChartLine } from 'lucide-react'
+import { RATINGS, type Journal } from '../utils/journal'
 import LineChart from './LineChart'
+import ScaleFace from './ScaleFace'
 
 const CARD = 'rounded-2xl bg-white p-3 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700'
 
@@ -16,8 +18,8 @@ export default function WellbeingChart({ dates, journal }: { dates: string[]; jo
   return (
     <figure className={CARD}>
       <figcaption className="flex flex-wrap items-baseline justify-between gap-x-2 text-sm">
-        <span className="font-semibold">
-          <span aria-hidden>📈</span> דירוגים יומיים
+        <span className="inline-flex items-center gap-1.5 font-semibold">
+          <ChartLine className="size-4 text-emerald-600 dark:text-emerald-400" strokeWidth={1.75} aria-hidden /> דירוגים יומיים
         </span>
         <span className="text-xs text-slate-500 dark:text-slate-400">1 = גרוע · 5 = מצוין</span>
       </figcaption>
@@ -41,7 +43,7 @@ export default function WellbeingChart({ dates, journal }: { dates: string[]; jo
                       {r.short}
                     </span>
                     <span className="text-slate-500 tabular-nums dark:text-slate-400">
-                      <span className="font-semibold text-slate-800 dark:text-slate-100">{v !== null ? `${SCALE_FACES[v - 1]} ${v}` : '—'}</span>
+                      <span className="font-semibold text-slate-800 dark:text-slate-100">{v !== null ? <><ScaleFace value={v} className="size-4" /> {v}</> : '—'}</span>
                       {known.length ? ` · ממוצע ${fmt1(average(known))}` : ''}
                     </span>
                   </div>

@@ -2,7 +2,7 @@
   {
     "id": "oat-banana-porridge",
     "title": "דייסת שיבולת שועל עם בננה וסילאן",
-    "icon": "🥣",
+    "icon": "oats",
     "meals": [
       "breakfast"
     ],
@@ -47,7 +47,7 @@
   {
     "id": "veggie-omelette-spelt",
     "title": "חביתת ירקות עם לחם כוסמין",
-    "icon": "🍳",
+    "icon": "omelet",
     "meals": [
       "breakfast",
       "dinner"
@@ -97,7 +97,7 @@
   {
     "id": "protein-yogurt-bowl",
     "title": "קערת יוגורט חלבון עם שיבולת שועל ותמרים",
-    "icon": "🥣",
+    "icon": "oats",
     "meals": [
       "breakfast"
     ],
@@ -141,7 +141,7 @@
   {
     "id": "banana-pb-shake",
     "title": "שייק בננה וחמאת בוטנים",
-    "icon": "🥤",
+    "icon": "shake",
     "meals": [
       "breakfast"
     ],
@@ -188,7 +188,7 @@
   {
     "id": "tuna-rice-bowl",
     "title": "קערת אורז, טונה וירקות",
-    "icon": "🍚",
+    "icon": "rice",
     "meals": [
       "dinner"
     ],
@@ -233,7 +233,7 @@
   {
     "id": "tuna-tahini-pita",
     "title": "פיתה טונה עם טחינה וירקות",
-    "icon": "🥙",
+    "icon": "pita",
     "meals": [
       "dinner"
     ],
@@ -281,7 +281,7 @@
   {
     "id": "chickpea-tuna-salad",
     "title": "סלט גרגירי חומוס וטונה",
-    "icon": "🥗",
+    "icon": "salad",
     "meals": [
       "dinner"
     ],
@@ -329,7 +329,7 @@
   {
     "id": "rice-red-beans",
     "title": "אורז עם שעועית אדומה ברוטב עגבניות",
-    "icon": "🍛",
+    "icon": "pot",
     "meals": [
       "lunch"
     ],
@@ -374,7 +374,7 @@
   {
     "id": "baked-salmon-rice",
     "title": "סלמון בתנור עם אורז וברוקולי",
-    "icon": "🐟",
+    "icon": "fish",
     "meals": [
       "lunch",
       "dinner"
@@ -420,7 +420,7 @@
   {
     "id": "eggs-green-beans-rice",
     "title": "שעועית ירוקה מאודה עם ביצים קשות ואורז",
-    "icon": "🥚",
+    "icon": "egg",
     "meals": [
       "dinner"
     ],
@@ -461,7 +461,7 @@
   {
     "id": "spelt-cheese-toast",
     "title": "טוסט כוסמין עם גבינה צהובה ועגבניה",
-    "icon": "🥪",
+    "icon": "sandwich",
     "meals": [
       "dinner",
       "breakfast"
@@ -501,7 +501,7 @@
   {
     "id": "light-shakshuka",
     "title": "שקשוקה עם גמבה וחצי פיתה",
-    "icon": "🍳",
+    "icon": "omelet",
     "meals": [
       "dinner",
       "breakfast"
@@ -551,7 +551,7 @@
   {
     "id": "dates-almonds",
     "title": "תמרים ושקדים",
-    "icon": "🌰",
+    "icon": "nuts",
     "meals": [
       "snack"
     ],
@@ -585,7 +585,7 @@
   {
     "id": "yogurt-banana-silan",
     "title": "יוגורט חלבון עם בננה וסילאן",
-    "icon": "🍌",
+    "icon": "banana",
     "meals": [
       "snack",
       "breakfast"
@@ -625,7 +625,7 @@
   {
     "id": "oat-pb-energy-balls",
     "title": "כדורי אנרגיה משיבולת שועל וחמאת בוטנים",
-    "icon": "🍪",
+    "icon": "cookie",
     "meals": [
       "snack"
     ],
@@ -669,7 +669,7 @@
   {
     "id": "cottage-egg-spelt",
     "title": "לחם כוסמין עם קוטג', ביצה קשה ופטרוזיליה",
-    "icon": "🥚",
+    "icon": "egg",
     "meals": [
       "breakfast",
       "dinner"
@@ -714,7 +714,7 @@
   {
     "id": "chia-yogurt-pudding",
     "title": "פודינג צ'יה ויוגורט חלבון עם חמוציות",
-    "icon": "🍮",
+    "icon": "dessert",
     "meals": [
       "breakfast"
     ],
@@ -758,7 +758,7 @@
   {
     "id": "smoked-salmon-toast",
     "title": "לחם כוסמין עם גבינה לבנה וסלמון מעושן",
-    "icon": "🥯",
+    "icon": "croissant",
     "meals": [
       "breakfast",
       "dinner"
@@ -800,7 +800,7 @@
   {
     "id": "hard-eggs-spelt-avocado",
     "title": "ביצים קשות עם לחם כוסמין ואבוקדו",
-    "icon": "🥑",
+    "icon": "avocado",
     "meals": [
       "breakfast",
       "dinner"
@@ -845,7 +845,7 @@
   {
     "id": "herb-omelette-spelt",
     "title": "חביתת עשבי תיבול עם לחם כוסמין",
-    "icon": "🍳",
+    "icon": "omelet",
     "meals": [
       "breakfast",
       "dinner"
@@ -887,7 +887,7 @@
   {
     "id": "protein-scramble-cheese",
     "title": "מקושקשת עשירה בחלבון עם גבינה צהובה",
-    "icon": "🍳",
+    "icon": "omelet",
     "meals": [
       "breakfast",
       "dinner"
@@ -929,7 +929,7 @@
   {
     "id": "chicken-thigh-buckwheat",
     "title": "פרגיות בתנור עם כוסמת וגזר גמדי",
-    "icon": "🍗",
+    "icon": "chicken",
     "meals": [
       "lunch"
     ],
@@ -974,7 +974,7 @@
   {
     "id": "pasta-bolognese",
     "title": "פסטה בולונז",
-    "icon": "🍝",
+    "icon": "pasta",
     "meals": [
       "lunch"
     ],
@@ -1026,7 +1026,7 @@
   {
     "id": "chicken-potatoes-beans",
     "title": "פרגיות עם תפוחי אדמה ושעועית ירוקה",
-    "icon": "🍗",
+    "icon": "chicken",
     "meals": [
       "lunch"
     ],
@@ -1071,7 +1071,7 @@
   {
     "id": "eggs-potatoes-green-beans",
     "title": "ביצים קשות עם תפוחי אדמה ושעועית ירוקה",
-    "icon": "🥔",
+    "icon": "potato",
     "meals": [
       "dinner"
     ],
@@ -1116,7 +1116,7 @@
   {
     "id": "beef-patties-rice-peas",
     "title": "קציצות בשר עם אורז ואפונה",
-    "icon": "🍖",
+    "icon": "meat",
     "meals": [
       "lunch"
     ],
@@ -1168,7 +1168,7 @@
   {
     "id": "tuna-pasta-carrot",
     "title": "פסטה עם טונה וגזר",
-    "icon": "🍝",
+    "icon": "pasta",
     "meals": [
       "lunch",
       "dinner"
@@ -1214,7 +1214,7 @@
   {
     "id": "salmon-potatoes-lemon",
     "title": "סלמון עם תפוחי אדמה ולימון",
-    "icon": "🐟",
+    "icon": "fish",
     "meals": [
       "lunch",
       "dinner"
@@ -1263,7 +1263,7 @@
   {
     "id": "fried-eggs-rice-beans",
     "title": "ביצי עין על אורז עם שעועית ירוקה",
-    "icon": "🍳",
+    "icon": "omelet",
     "meals": [
       "dinner"
     ],
@@ -1307,7 +1307,7 @@
   {
     "id": "apple-peanut-butter",
     "title": "תפוח ירוק עם חמאת בוטנים",
-    "icon": "🍏",
+    "icon": "green-apple",
     "meals": [
       "snack"
     ],
@@ -1341,7 +1341,7 @@
   {
     "id": "cottage-baby-carrots",
     "title": "קוטג' עם גזר גמדי",
-    "icon": "🥕",
+    "icon": "carrot",
     "meals": [
       "snack"
     ],
@@ -1375,7 +1375,7 @@
   {
     "id": "date-chia-balls",
     "title": "כדורי תמרים, צ'יה וחמוציות",
-    "icon": "🍡",
+    "icon": "dessert",
     "meals": [
       "snack"
     ],
@@ -1419,7 +1419,7 @@
   {
     "id": "chicken-rice-vegetables",
     "title": "פרגיות עם אורז וירקות מוקפצים",
-    "icon": "🍗",
+    "icon": "chicken",
     "meals": [
       "lunch"
     ],
@@ -1473,7 +1473,7 @@
   {
     "id": "meatballs-tomato-potatoes",
     "title": "קציצות בשר ברוטב עגבניות עם תפוחי אדמה",
-    "icon": "🍲",
+    "icon": "soup",
     "meals": [
       "lunch"
     ],
@@ -1530,7 +1530,7 @@
   {
     "id": "salmon-buckwheat-vegetables",
     "title": "סלמון אפוי עם כוסמת וירקות",
-    "icon": "🐟",
+    "icon": "fish",
     "meals": [
       "lunch"
     ],
@@ -1583,7 +1583,7 @@
   {
     "id": "chicken-pasta-green-beans",
     "title": "פסטה עם פרגיות, גזר ושעועית ירוקה",
-    "icon": "🍝",
+    "icon": "pasta",
     "meals": [
       "lunch"
     ],
@@ -1633,7 +1633,7 @@
   {
     "id": "tuna-spelt-slice",
     "title": "פרוסת לחם כוסמין עם טונה",
-    "icon": "🥪",
+    "icon": "sandwich",
     "meals": [
       "snack"
     ],
@@ -1673,7 +1673,7 @@
   {
     "id": "milk-banana-shake",
     "title": "שייק חלב ללא לקטוז ובננה",
-    "icon": "🥛",
+    "icon": "milk",
     "meals": [
       "snack"
     ],
@@ -1708,7 +1708,7 @@
   {
     "id": "protein-yogurt-banana-shake",
     "title": "שייק יוגורט חלבון ובננה",
-    "icon": "🥤",
+    "icon": "shake",
     "meals": [
       "breakfast"
     ],
@@ -1760,7 +1760,7 @@
   {
     "id": "protein-yogurt-granola-bowl",
     "title": "קערת יוגורט חלבון וגרנולה עם פירות ואגוזים",
-    "icon": "🥣",
+    "icon": "oats",
     "meals": [
       "breakfast"
     ],
@@ -1817,7 +1817,7 @@
   {
     "id": "egg-salad-white-cheese",
     "title": "סלט ביצים עם גבינה ובצל ירוק",
-    "icon": "🥚",
+    "icon": "egg",
     "meals": [
       "breakfast",
       "dinner"
@@ -1856,7 +1856,7 @@
   {
     "id": "tuna-mayo-salad",
     "title": "סלט טונה עם מיונז",
-    "icon": "🥗",
+    "icon": "salad",
     "meals": [
       "breakfast",
       "dinner"
@@ -1892,7 +1892,7 @@
   {
     "id": "eggs-avocado-bread",
     "title": "ביצים עם אבוקדו ולחם",
-    "icon": "🥑",
+    "icon": "avocado",
     "meals": [
       "breakfast",
       "dinner"
@@ -1938,7 +1938,7 @@
   {
     "id": "spaghetti-bolognese",
     "title": "ספגטי בולונז",
-    "icon": "🍝",
+    "icon": "pasta",
     "meals": [
       "lunch"
     ],

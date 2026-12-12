@@ -2,7 +2,6 @@ import { Plus } from 'lucide-react'
 import { useState } from 'react'
 import type { Ingredient } from '../types'
 import { nutritionFor } from '../utils/calculations'
-import { ingredientIcon } from '../utils/icons'
 import AmountInput from './AmountInput'
 
 interface Props {
@@ -35,7 +34,7 @@ export default function QuickAddIngredient({ ingredients, onAdd }: Props) {
         <option value="">בחרו מצרך</option>
         {ingredients.map((i) => (
           <option key={i.id} value={i.id}>
-            {ingredientIcon(i)} {i.nameHe}
+            {i.nameHe}
             {i.isCustom ? ' (שלי)' : ''}
           </option>
         ))}

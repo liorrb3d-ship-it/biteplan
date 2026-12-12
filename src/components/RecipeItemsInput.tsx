@@ -1,6 +1,5 @@
 import { Plus, X } from 'lucide-react'
 import type { Ingredient, RecipeIngredient } from '../types'
-import { ingredientIcon } from '../utils/icons'
 import AmountInput from './AmountInput'
 
 const INPUT = 'rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2 py-1 text-sm'
@@ -27,7 +26,7 @@ export default function RecipeItemsInput({ items, onChange, ingredients }: Props
             <option value="">בחרו מצרך</option>
             {ingredients.map((i) => (
               <option key={i.id} value={i.id}>
-                {ingredientIcon(i)} {i.nameHe}
+                {i.nameHe}
                 {i.isCustom ? ' (שלי)' : ''}
               </option>
             ))}

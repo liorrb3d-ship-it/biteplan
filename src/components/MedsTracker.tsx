@@ -1,14 +1,15 @@
-import { ListChecks } from 'lucide-react'
+import { Lock, ListChecks, PartyPopper } from 'lucide-react'
 import { useState } from 'react'
 import { useMeds } from '../hooks/useMeds'
 import { MED_TIMES, adherence, type MedItem } from '../utils/meds'
 import DateSwitcher from './DateSwitcher'
+import { Glyph } from './IconBadge'
 import MedCheckRow from './MedCheckRow'
 import MedManager from './MedManager'
 
-const GROUPS: [string, string, (m: MedItem) => boolean][] = [
-  ...MED_TIMES.map(([k, label, emoji]): [string, string, (m: MedItem) => boolean] => [k, `${emoji} ${label}`, (m) => m.time === k]),
-  ['any', 'בכל שעה', (m) => !m.time],
+const GROUPS: [string, string, string | undefined, (m: MedItem) => boolean][] = [
+  ...MED_TIMES.map(([k, label, icon]): [string, string, string, (m: MedItem) => boolean] => [k, label, icon, (m) => m.time === k]),
+  ['any', 'בכל שעה', undefined, (m) => !m.time],
 ]
 
 /** "תרופות ותוספים" tab: daily checklist for the picked date with a progress summary, and list management. */
@@ -48,7 +49,7 @@ export default function MedsTracker({ today }: { today: string }) {
               </span>{' '}
               נלקחו{day === today ? ' היום' : ''}
             </span>
-            {done === total && <span className="font-medium text-emerald-700 dark:text-emerald-400">🎉 הכל נלקח</span>}
+            {done === total && <span className="inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400"><PartyPopper className="size-4" strokeWidth={1.75} aria-hidden /> הכל נלקח</span>}
           </p>
           <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label={`${done} מתוך ${total} נלקחו`}>
             <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${pct}%` }} />
@@ -59,19 +60,19 @@ export default function MedsTracker({ today }: { today: string }) {
           {meds.length ? 'אין פריטים ברשימה ביום הזה.' : 'הוסיפו תרופה או תוסף כדי להתחיל.'}
         </p>
       )}
-      {GROUPS.map(([key, label, match]) => {
+      {GROUPS.map(([key, label, icon, match]) => {
         const items = list.filter(match)
         if (!items.length) return null
         return (
           <div key={key} className="space-y-2">
-            <h3 className="text-sm font-semibold text-slate-600 dark:text-slate-300">{label}</h3>
+            <h3 className="flex items-center gap-1.5 text-sm font-semibold text-slate-600 dark:text-slate-300">{icon && <Glyph icon={icon} className="size-4" />}{label}</h3>
             {items.map((m) => (
               <MedCheckRow key={m.id} item={m} taken={taken.has(m.id)} onToggle={() => toggle(day, m.id)} />
             ))}
           </div>
         )
       })}
-      <p className="text-xs text-slate-500 dark:text-slate-400">🔒 הנתונים נשמרים רק במכשיר הזה (ובגיבוי שתייצאו).</p>
+      <p className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400"><Lock className="size-3.5" strokeWidth={1.75} aria-hidden /> הנתונים נשמרים רק במכשיר הזה (ובגיבוי שתייצאו).</p>
     </section>
   )
 }

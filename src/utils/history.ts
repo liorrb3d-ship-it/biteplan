@@ -4,7 +4,9 @@ export type HistoryRange = '7' | '30' | 'all'
 export type HistoryCategory = 'food' | 'drinks' | 'smoking' | 'meds' | 'journal'
 
 export const RANGE_LABELS: Record<HistoryRange, string> = { '7': '7 ימים', '30': '30 ימים', all: 'הכל' }
-export const CATEGORY_LABELS: Record<HistoryCategory, string> = { food: '🍽️ אוכל', drinks: '💧 שתייה', smoking: '🚬 עישון', meds: '💊 תרופות ותוספים', journal: '📓 יומן ומשקל' }
+export const CATEGORY_LABELS: Record<HistoryCategory, string> = { food: 'אוכל', drinks: 'שתייה', smoking: 'עישון', meds: 'תרופות ותוספים', journal: 'יומן ומשקל' }
+/** Themed icon key per category. */
+export const CATEGORY_ICONS: Record<HistoryCategory, string> = { food: 'plate', drinks: 'water', smoking: 'cigarette', meds: 'pill', journal: 'mood' }
 
 /** Longest span "הכל" shows, so a stray old date can't build a huge chart. */
 const MAX_DAYS = 366

@@ -2,7 +2,7 @@
   {
     "id": "avocado",
     "nameHe": "אבוקדו",
-    "icon": "🥑",
+    "icon": "avocado",
     "nameEn": "Avocado",
     "category": "fruit",
     "basis": "g",
@@ -15,19 +15,20 @@
       "fiber": 6.7
     },
     "unit": {
-      "nameHe": "חצי אבוקדו",
-      "amount": 70
+      "nameHe": "אבוקדו בינוני",
+      "amount": 150
     },
     "tags": [
       "lactose-free"
     ],
     "isStaple": true,
-    "inStock": true
+    "inStock": true,
+    "note": "אבוקדו בינוני ≈ 150 ג׳ נטו (בלי קליפה וגלעין)"
   },
   {
     "id": "walnuts",
     "nameHe": "אגוזי מלך",
-    "icon": "🌰",
+    "icon": "nuts",
     "nameEn": "Walnuts",
     "category": "nut-seed",
     "basis": "g",
@@ -52,7 +53,7 @@
   {
     "id": "blueberries",
     "nameHe": "אוכמניות",
-    "icon": "🫐",
+    "icon": "berries",
     "nameEn": "Blueberries",
     "category": "fruit",
     "basis": "g",
@@ -78,7 +79,7 @@
   {
     "id": "white-rice",
     "nameHe": "אורז לבן",
-    "icon": "🍚",
+    "icon": "rice",
     "nameEn": "White rice",
     "category": "grain",
     "basis": "g",
@@ -104,7 +105,7 @@
   {
     "id": "peas",
     "nameHe": "אפונה",
-    "icon": "🫛",
+    "icon": "peas",
     "nameEn": "Green peas",
     "category": "legume",
     "basis": "g",
@@ -127,9 +128,38 @@
     "inStock": true
   },
   {
+    "id": "hard-boiled-egg",
+    "nameHe": "ביצה קשה",
+    "icon": "boiled-egg",
+    "nameEn": "Egg, hard-boiled",
+    "category": "protein",
+    "basis": "g",
+    "state": "cooked",
+    "per100": {
+      "calories": 155,
+      "protein": 12.6,
+      "carbs": 1.1,
+      "fat": 10.6,
+      "fiber": 0
+    },
+    "unit": {
+      "nameHe": "ביצה",
+      "pluralHe": "ביצים",
+      "amount": 50
+    },
+    "tags": [
+      "lactose-free",
+      "stomach-friendly"
+    ],
+    "isStaple": true,
+    "inStock": true,
+    "countOnly": true,
+    "note": "ביצה L קשה ≈ 50 ג׳"
+  },
+  {
     "id": "eggs",
     "nameHe": "ביצים",
-    "icon": "🥚",
+    "icon": "egg",
     "nameEn": "Eggs, whole",
     "category": "protein",
     "basis": "g",
@@ -158,7 +188,7 @@
   {
     "id": "banana",
     "nameHe": "בננה",
-    "icon": "🍌",
+    "icon": "banana",
     "nameEn": "Banana",
     "category": "snack",
     "basis": "g",
@@ -184,7 +214,7 @@
   {
     "id": "onion",
     "nameHe": "בצל",
-    "icon": "🧅",
+    "icon": "onion",
     "nameEn": "Onion",
     "category": "vegetable",
     "basis": "g",
@@ -209,7 +239,7 @@
   {
     "id": "green-onion",
     "nameHe": "בצל ירוק",
-    "icon": "🧅",
+    "icon": "herb",
     "nameEn": "Green onion (scallion)",
     "category": "vegetable",
     "basis": "g",
@@ -234,7 +264,7 @@
   {
     "id": "broccoli",
     "nameHe": "ברוקולי",
-    "icon": "🥦",
+    "icon": "broccoli",
     "nameEn": "Broccoli",
     "category": "vegetable",
     "basis": "g",
@@ -260,7 +290,7 @@
   {
     "id": "ground-beef",
     "nameHe": "בשר טחון",
-    "icon": "🥩",
+    "icon": "meat",
     "nameEn": "Ground beef 15% fat",
     "category": "protein",
     "basis": "g",
@@ -285,7 +315,7 @@
   {
     "id": "white-cheese",
     "nameHe": "גבינה לבנה 5%",
-    "icon": "🧀",
+    "icon": "cottage",
     "nameEn": "White cheese 5%",
     "category": "dairy",
     "basis": "g",
@@ -310,7 +340,7 @@
   {
     "id": "mozzarella",
     "nameHe": "גבינה מוצרלה",
-    "icon": "🧀",
+    "icon": "cheese",
     "nameEn": "Mozzarella cheese",
     "category": "dairy",
     "basis": "g",
@@ -332,7 +362,7 @@
   {
     "id": "yellow-cheese",
     "nameHe": "גבינה צהובה",
-    "icon": "🧀",
+    "icon": "cheese",
     "nameEn": "Yellow cheese 28%",
     "category": "dairy",
     "basis": "g",
@@ -357,7 +387,7 @@
   {
     "id": "carrot",
     "nameHe": "גזר",
-    "icon": "🥕",
+    "icon": "carrot",
     "nameEn": "Carrot",
     "category": "snack",
     "basis": "g",
@@ -383,7 +413,7 @@
   {
     "id": "baby-carrots",
     "nameHe": "גזר גמדי",
-    "icon": "🥕",
+    "icon": "carrot",
     "nameEn": "Baby carrots",
     "category": "vegetable",
     "basis": "g",
@@ -409,7 +439,7 @@
   {
     "id": "red-pepper",
     "nameHe": "גמבה",
-    "icon": "🫑",
+    "icon": "pepper",
     "nameEn": "Red bell pepper",
     "category": "vegetable",
     "basis": "g",
@@ -435,7 +465,7 @@
   {
     "id": "chickpeas-cooked",
     "nameHe": "גרגירי חומוס מבושלים",
-    "icon": "🫘",
+    "icon": "beans",
     "nameEn": "Chickpeas, cooked",
     "category": "legume",
     "basis": "g",
@@ -461,7 +491,7 @@
   {
     "id": "granola",
     "nameHe": "גרנולה",
-    "icon": "🥣",
+    "icon": "oats",
     "nameEn": "Granola, commercial",
     "category": "grain",
     "basis": "g",
@@ -487,7 +517,7 @@
   {
     "id": "sweet-corn",
     "nameHe": "גרעיני תירס",
-    "icon": "🌽",
+    "icon": "corn",
     "nameEn": "Sweet corn kernels, canned, drained",
     "category": "vegetable",
     "basis": "g",
@@ -512,7 +542,7 @@
   {
     "id": "chia-seeds",
     "nameHe": "זרעי צ'יה",
-    "icon": "🌱",
+    "icon": "seeds",
     "nameEn": "Chia seeds",
     "category": "nut-seed",
     "basis": "g",
@@ -534,9 +564,38 @@
     "inStock": true
   },
   {
+    "id": "omelet-egg",
+    "nameHe": "חביתה / ביצה מקושקשת",
+    "icon": "omelet",
+    "nameEn": "Omelet / scrambled egg",
+    "category": "protein",
+    "basis": "g",
+    "state": "cooked",
+    "per100": {
+      "calories": 149,
+      "protein": 10,
+      "carbs": 1.6,
+      "fat": 11,
+      "fiber": 0
+    },
+    "unit": {
+      "nameHe": "ביצה",
+      "pluralHe": "ביצים",
+      "amount": 61
+    },
+    "tags": [
+      "lactose-free",
+      "stomach-friendly"
+    ],
+    "isStaple": true,
+    "inStock": true,
+    "countOnly": true,
+    "note": "כמות = מספר הביצים בחביתה (USDA scrambled egg, ≈61 ג׳ לביצה)"
+  },
+  {
     "id": "nut-bar",
     "nameHe": "חטיף אגוזים",
-    "icon": "🥜",
+    "icon": "bar",
     "nameEn": "Nut bar",
     "category": "snack",
     "basis": "g",
@@ -563,7 +622,7 @@
   {
     "id": "lactose-free-milk",
     "nameHe": "חלב ללא לקטוז",
-    "icon": "🥛",
+    "icon": "milk",
     "nameEn": "Lactose-free milk 2%",
     "category": "dairy",
     "basis": "ml",
@@ -589,7 +648,7 @@
   {
     "id": "peanut-butter",
     "nameHe": "חמאת בוטנים",
-    "icon": "🥜",
+    "icon": "jar",
     "nameEn": "Peanut butter, smooth",
     "category": "nut-seed",
     "basis": "g",
@@ -613,7 +672,7 @@
   {
     "id": "dried-cranberries",
     "nameHe": "חמוציות",
-    "icon": "🍒",
+    "icon": "cherry",
     "nameEn": "Dried cranberries",
     "category": "fruit",
     "basis": "g",
@@ -638,7 +697,7 @@
   {
     "id": "tuna",
     "nameHe": "טונה",
-    "icon": "🐟",
+    "icon": "tuna",
     "nameEn": "Tuna in water, drained",
     "category": "protein",
     "basis": "g",
@@ -665,7 +724,7 @@
   {
     "id": "tahini",
     "nameHe": "טחינה",
-    "icon": "🥣",
+    "icon": "jar",
     "nameEn": "Tahini, raw paste",
     "category": "nut-seed",
     "basis": "g",
@@ -689,7 +748,7 @@
   {
     "id": "protein-yogurt",
     "nameHe": "יוגורט חלבון",
-    "icon": "🍶",
+    "icon": "yogurt",
     "nameEn": "Protein yogurt 0%",
     "category": "dairy",
     "basis": "g",
@@ -715,7 +774,7 @@
   {
     "id": "buckwheat",
     "nameHe": "כוסמת",
-    "icon": "🌾",
+    "icon": "grain",
     "nameEn": "Buckwheat groats",
     "category": "grain",
     "basis": "g",
@@ -741,7 +800,7 @@
   {
     "id": "spelt-bread",
     "nameHe": "לחם כוסמין",
-    "icon": "🍞",
+    "icon": "bread",
     "nameEn": "Spelt bread",
     "category": "grain",
     "basis": "g",
@@ -767,7 +826,7 @@
   {
     "id": "whole-wheat-bread",
     "nameHe": "לחם מלא",
-    "icon": "🍞",
+    "icon": "bread",
     "nameEn": "Whole wheat bread",
     "category": "grain",
     "basis": "g",
@@ -792,7 +851,7 @@
   {
     "id": "lemon",
     "nameHe": "לימון",
-    "icon": "🍋",
+    "icon": "lemon",
     "nameEn": "Lemon juice",
     "category": "fruit",
     "basis": "ml",
@@ -817,7 +876,7 @@
   {
     "id": "mayonnaise",
     "nameHe": "מיונז",
-    "icon": "🥚",
+    "icon": "jar",
     "nameEn": "Mayonnaise, regular",
     "category": "fat",
     "basis": "g",
@@ -840,9 +899,35 @@
     "note": "עתיר שומן, לכן לא מסומן לקיבה רגישה"
   },
   {
+    "id": "cucumber",
+    "nameHe": "מלפפון",
+    "icon": "cucumber",
+    "nameEn": "Cucumber",
+    "category": "vegetable",
+    "basis": "g",
+    "state": "raw",
+    "per100": {
+      "calories": 15,
+      "protein": 0.7,
+      "carbs": 3.6,
+      "fat": 0.1,
+      "fiber": 0.5
+    },
+    "unit": {
+      "nameHe": "מלפפון בינוני",
+      "amount": 100
+    },
+    "tags": [
+      "lactose-free",
+      "stomach-friendly"
+    ],
+    "isStaple": true,
+    "inStock": true
+  },
+  {
     "id": "silan",
     "nameHe": "סילאן",
-    "icon": "🍯",
+    "icon": "honey",
     "nameEn": "Date syrup (silan)",
     "category": "sweetener",
     "basis": "g",
@@ -867,7 +952,7 @@
   {
     "id": "salmon",
     "nameHe": "סלמון",
-    "icon": "🐟",
+    "icon": "fish",
     "nameEn": "Atlantic salmon, farmed",
     "category": "protein",
     "basis": "g",
@@ -893,7 +978,7 @@
   {
     "id": "smoked-salmon",
     "nameHe": "סלמון מעושן",
-    "icon": "🐟",
+    "icon": "fish",
     "nameEn": "Smoked salmon",
     "category": "protein",
     "basis": "g",
@@ -918,7 +1003,7 @@
   {
     "id": "tomato",
     "nameHe": "עגבניה",
-    "icon": "🍅",
+    "icon": "tomato",
     "nameEn": "Tomato",
     "category": "vegetable",
     "basis": "g",
@@ -944,7 +1029,7 @@
   {
     "id": "parsley",
     "nameHe": "פטרוזיליה",
-    "icon": "🌿",
+    "icon": "herb",
     "nameEn": "Parsley",
     "category": "vegetable",
     "basis": "g",
@@ -970,7 +1055,7 @@
   {
     "id": "pita",
     "nameHe": "פיתה",
-    "icon": "🫓",
+    "icon": "pita",
     "nameEn": "Pita, white",
     "category": "grain",
     "basis": "g",
@@ -995,7 +1080,7 @@
   {
     "id": "pasta",
     "nameHe": "פסטה",
-    "icon": "🍝",
+    "icon": "pasta",
     "nameEn": "Pasta",
     "category": "grain",
     "basis": "g",
@@ -1021,7 +1106,7 @@
   {
     "id": "chicken-thigh",
     "nameHe": "פרגית",
-    "icon": "🍗",
+    "icon": "chicken",
     "nameEn": "Chicken thigh, skinless",
     "category": "protein",
     "basis": "g",
@@ -1047,7 +1132,7 @@
   {
     "id": "rice-cakes",
     "nameHe": "פריכיות",
-    "icon": "🍘",
+    "icon": "rice-cakes",
     "nameEn": "Rice cakes",
     "category": "snack",
     "basis": "g",
@@ -1074,7 +1159,7 @@
   {
     "id": "radish",
     "nameHe": "צנונית",
-    "icon": "🥗",
+    "icon": "herb",
     "nameEn": "Radish",
     "category": "vegetable",
     "basis": "g",
@@ -1099,7 +1184,7 @@
   {
     "id": "cottage",
     "nameHe": "קוטג' 5%",
-    "icon": "🧀",
+    "icon": "cottage",
     "nameEn": "Cottage cheese 5%",
     "category": "dairy",
     "basis": "g",
@@ -1124,7 +1209,7 @@
   {
     "id": "cashews",
     "nameHe": "קשיו",
-    "icon": "🥜",
+    "icon": "nuts",
     "nameEn": "Cashews",
     "category": "nut-seed",
     "basis": "g",
@@ -1149,7 +1234,7 @@
   {
     "id": "tomato-sauce",
     "nameHe": "רוטב עגבניות",
-    "icon": "🥫",
+    "icon": "jar",
     "nameEn": "Tomato sauce",
     "category": "vegetable",
     "basis": "g",
@@ -1174,7 +1259,7 @@
   {
     "id": "tomato-paste",
     "nameHe": "רסק עגבניות",
-    "icon": "🥫",
+    "icon": "jar",
     "nameEn": "Tomato paste",
     "category": "vegetable",
     "basis": "g",
@@ -1198,7 +1283,7 @@
   {
     "id": "garlic",
     "nameHe": "שום",
-    "icon": "🧄",
+    "icon": "garlic",
     "nameEn": "Garlic",
     "category": "vegetable",
     "basis": "g",
@@ -1223,7 +1308,7 @@
   {
     "id": "chicken-drumsticks",
     "nameHe": "שוקיים",
-    "icon": "🍗",
+    "icon": "chicken",
     "nameEn": "Chicken drumsticks, skinless",
     "category": "protein",
     "basis": "g",
@@ -1250,7 +1335,7 @@
   {
     "id": "oats",
     "nameHe": "שיבולת שועל",
-    "icon": "🌾",
+    "icon": "oats",
     "nameEn": "Rolled oats",
     "category": "grain",
     "basis": "g",
@@ -1276,7 +1361,7 @@
   {
     "id": "whey-protein-powder",
     "nameHe": "שייק חלבון אבקה 25 גרם",
-    "icon": "🥤",
+    "icon": "shake",
     "nameEn": "Whey protein powder",
     "category": "dairy",
     "basis": "g",
@@ -1302,7 +1387,7 @@
   {
     "id": "olive-oil",
     "nameHe": "שמן זית",
-    "icon": "🫒",
+    "icon": "oil",
     "nameEn": "Olive oil",
     "category": "fat",
     "basis": "g",
@@ -1326,7 +1411,7 @@
   {
     "id": "kidney-beans-cooked",
     "nameHe": "שעועית אדומה מבושלת",
-    "icon": "🫘",
+    "icon": "beans",
     "nameEn": "Red kidney beans, cooked",
     "category": "legume",
     "basis": "g",
@@ -1352,7 +1437,7 @@
   {
     "id": "green-beans",
     "nameHe": "שעועית ירוקה",
-    "icon": "🫛",
+    "icon": "peas",
     "nameEn": "Green beans",
     "category": "vegetable",
     "basis": "g",
@@ -1378,7 +1463,7 @@
   {
     "id": "white-beans-cooked",
     "nameHe": "שעועית לבנה מבושלת",
-    "icon": "🫘",
+    "icon": "beans",
     "nameEn": "White beans, cooked",
     "category": "legume",
     "basis": "g",
@@ -1403,7 +1488,7 @@
   {
     "id": "almonds",
     "nameHe": "שקדים",
-    "icon": "🌰",
+    "icon": "nuts",
     "nameEn": "Almonds",
     "category": "nut-seed",
     "basis": "g",
@@ -1428,7 +1513,7 @@
   {
     "id": "dates",
     "nameHe": "תמרים",
-    "icon": "🌴",
+    "icon": "dates",
     "nameEn": "Medjool dates",
     "category": "snack",
     "basis": "g",
@@ -1453,7 +1538,7 @@
   {
     "id": "potato",
     "nameHe": "תפוח אדמה",
-    "icon": "🥔",
+    "icon": "potato",
     "nameEn": "Potato",
     "category": "vegetable",
     "basis": "g",
@@ -1480,7 +1565,7 @@
   {
     "id": "green-apple",
     "nameHe": "תפוח סמיט",
-    "icon": "🍏",
+    "icon": "green-apple",
     "nameEn": "Granny Smith apple",
     "category": "snack",
     "basis": "g",

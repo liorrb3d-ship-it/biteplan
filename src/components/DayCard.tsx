@@ -15,6 +15,7 @@ interface Props {
 /** One day as its own card: a clear date header band, then the five neutral slots. */
 export default function DayCard({ day, today, ingredients, actions, shareText }: Props) {
   const t = dayTotals(day, ingredients)
+  const e = dayTotals(day, ingredients, true)
   const isToday = day.date === today
   return (
     <article
@@ -29,8 +30,9 @@ export default function DayCard({ day, today, ingredients, actions, shareText }:
           <h3 className="text-base font-bold">{dayHeader(day.date, today)}</h3>
           <ShareButton getText={shareText} title="שתף תפריט יום" />
         </div>
-        <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
-          {t.calories} קק"ל · {t.protein} ג' חלבון · {t.carbs} ג' פחמ'
+        <span className="grid text-end text-[11px] font-medium leading-4 text-slate-600 tabular-nums dark:text-slate-300">
+          <span className="text-emerald-700 dark:text-emerald-400">נאכל: {e.protein} ג' חלבון · {e.carbs} ג' פחמ'</span>
+          <span>מתוכנן: {t.protein} ג' חלבון · {t.carbs} ג' פחמ' · {t.calories} קק"ל</span>
         </span>
       </header>
       <div className="space-y-2 p-2">

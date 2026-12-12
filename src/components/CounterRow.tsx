@@ -1,7 +1,8 @@
-import { Minus, Plus } from 'lucide-react'
+import { Check, Minus, Plus } from 'lucide-react'
 import type { ReactNode } from 'react'
 import CountInput from './CountInput'
 import { BAR_BG, MAX_COUNT, type CounterDef } from '../utils/trackers'
+import IconBadge from './IconBadge'
 
 interface Props {
   def: CounterDef<string>
@@ -26,13 +27,13 @@ export default function CounterRow({ def, count, onBump, onSet, goal, unit = '',
   return (
     <section className="rounded-2xl bg-white p-3 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700" aria-label={def.label}>
       <div className="flex items-center gap-3">
-        <span aria-hidden className="text-3xl">{def.icon}</span>
+        <IconBadge icon={def.icon} size="lg" />
         <div className="min-w-0 flex-1">
           <h3 className="font-semibold">{def.label}</h3>
           <p className="text-sm text-slate-600 dark:text-slate-300" aria-live="polite">
             {!onSet && <span className="text-2xl font-bold tabular-nums text-slate-900 dark:text-white">{count}</span>}
             {onSet ? (goal !== undefined ? `יעד ${goal}` : '') : goal !== undefined ? ` / ${goal}` : ''} {unit}
-            {met && <span className="ms-1 text-emerald-700 dark:text-emerald-400">✓ הושג היעד</span>}
+            {met && <span className="ms-1 inline-flex items-center gap-0.5 text-emerald-700 dark:text-emerald-400"><Check className="size-3.5" strokeWidth={2.25} aria-hidden /> הושג היעד</span>}
           </p>
           {note && <p className="text-xs tabular-nums text-slate-500 dark:text-slate-400">{note}</p>}
         </div>

@@ -7,20 +7,21 @@ export type DailyLog<K extends string> = Record<string, DailyCounts<K>>
 export interface CounterDef<K extends string> {
   key: K
   label: string
+  /** Themed icon key. */
   icon: string
   /** Bar color (Tailwind fill/bg classes are picked from this in the components). */
   color: 'sky' | 'amber' | 'emerald' | 'slate' | 'lime'
 }
 
 export const DRINKS: CounterDef<DrinkKey>[] = [
-  { key: 'water', label: 'מים', icon: '💧', color: 'sky' },
-  { key: 'coffee', label: 'קפה', icon: '☕', color: 'amber' },
-  { key: 'tea', label: 'תה', icon: '🍵', color: 'emerald' },
+  { key: 'water', label: 'מים', icon: 'water', color: 'sky' },
+  { key: 'coffee', label: 'קפה', icon: 'coffee', color: 'amber' },
+  { key: 'tea', label: 'תה', icon: 'tea', color: 'emerald' },
 ]
 
 export const SMOKES: CounterDef<SmokeKey>[] = [
-  { key: 'cigarettes', label: 'סיגריות', icon: '🚬', color: 'slate' },
-  { key: 'weed', label: 'וויד', icon: '🌿', color: 'lime' },
+  { key: 'cigarettes', label: 'סיגריות', icon: 'cigarette', color: 'slate' },
+  { key: 'weed', label: 'וויד', icon: 'cannabis', color: 'lime' },
 ]
 
 export type DrinkGoals = Record<DrinkKey, number>

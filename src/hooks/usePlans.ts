@@ -80,6 +80,15 @@ export function usePlans(today: string) {
       return { ...p, [date]: { ...day, meals: { ...day.meals, [slot]: list } } }
     })
 
+  /** Replaces one meal's content (e.g. a new quantity), keeping its id and "היה טעים" mark. */
+  const updateMeal = (date: string, slot: MealType, mealId: string, meal: Omit<PlannedMeal, 'id'>) =>
+    setPlans((p) => {
+      if (!p[date]) return p
+      const day = normalizeDay(date, p[date])
+      const list = day.meals[slot].map((m) => (m.id === mealId ? { ...structuredClone(meal), id: m.id, ...(m.eaten && { eaten: true }) } : m))
+      return { ...p, [date]: { ...day, meals: { ...day.meals, [slot]: list } } }
+    })
+
   /** After a recipe edit: planned copies of it from `fromDate` on take the new title, items and values (ids kept). */
   const refreshRecipe = (recipeId: string, meal: Omit<PlannedMeal, 'id'>, fromDate: string) =>
     setPlans((p) => {
@@ -95,5 +104,5 @@ export function usePlans(today: string) {
       return out
     })
 
-  return { plans, setPlans, getDay, addMeal, moveMeal, removeMeal, toggleEaten, refreshRecipe }
+  return { plans, setPlans, getDay, addMeal, moveMeal, removeMeal, toggleEaten, updateMeal, refreshRecipe }
 }

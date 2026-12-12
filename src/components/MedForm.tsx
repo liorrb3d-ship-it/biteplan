@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import type { MedDraft } from '../hooks/useMeds'
 import { MED_ICONS, MED_TIMES, type MedTime } from '../utils/meds'
+import { Glyph } from './IconBadge'
 import IconPicker from './IconPicker'
 
 interface Props {
@@ -11,14 +12,14 @@ interface Props {
 }
 
 const INPUT = 'w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm dark:border-slate-600 dark:bg-slate-900'
-const CHIP = 'rounded-full px-3 py-1.5 text-sm ring-1 transition-colors'
+const CHIP = 'inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm ring-1 transition-colors'
 
 /** Add / edit one medication or supplement: name, optional dose or note, optional time of day, icon. */
 export default function MedForm({ initial, submitLabel, onSave, onCancel }: Props) {
   const [name, setName] = useState(initial?.name ?? '')
   const [dose, setDose] = useState(initial?.dose ?? '')
   const [time, setTime] = useState<MedTime | undefined>(initial?.time)
-  const [icon, setIcon] = useState(initial?.icon ?? '💊')
+  const [icon, setIcon] = useState(initial?.icon ?? 'pill')
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -29,7 +30,7 @@ export default function MedForm({ initial, submitLabel, onSave, onCancel }: Prop
       setName('')
       setDose('')
       setTime(undefined)
-      setIcon('💊')
+      setIcon('pill')
     }
   }
 
@@ -48,7 +49,7 @@ export default function MedForm({ initial, submitLabel, onSave, onCancel }: Prop
       </label>
       <fieldset className="flex flex-wrap items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
         <legend className="mb-1">שעה ביום (לא חובה)</legend>
-        {MED_TIMES.map(([k, label, emoji]) => {
+        {MED_TIMES.map(([k, label, icon]) => {
           const on = time === k
           return (
             <button
@@ -58,7 +59,7 @@ export default function MedForm({ initial, submitLabel, onSave, onCancel }: Prop
               onClick={() => setTime(on ? undefined : k)}
               className={`${CHIP} ${on ? 'bg-emerald-600 text-white ring-emerald-600' : 'bg-white text-slate-700 ring-slate-300 dark:bg-slate-900 dark:text-slate-200 dark:ring-slate-600'}`}
             >
-              <span aria-hidden>{emoji}</span> {label}
+              <Glyph icon={icon} className="size-4" toned={!on} /> {label}
             </button>
           )
         })}

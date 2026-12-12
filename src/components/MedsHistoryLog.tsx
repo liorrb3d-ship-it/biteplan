@@ -1,5 +1,7 @@
+import { Check, X } from 'lucide-react'
 import { formatDay } from '../utils/dates'
 import { adherence, type MedItem, type MedLog } from '../utils/meds'
+import IconBadge from './IconBadge'
 
 interface Props {
   /** Newest first. */
@@ -10,7 +12,7 @@ interface Props {
 
 const CARD = 'rounded-2xl bg-white p-3 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700'
 
-/** Day-by-day medication log: what was taken (✓) and what was missed (✗). Days with nothing scheduled are skipped. */
+/** Day-by-day medication log: what was taken (check) and what was missed (x). Days with nothing scheduled are skipped. */
 export default function MedsHistoryLog({ dates, meds, log }: Props) {
   const rows = dates.flatMap((date) => {
     const { list, taken, done, total } = adherence(meds, log, date)
@@ -35,8 +37,8 @@ export default function MedsHistoryLog({ dates, meds, log }: Props) {
                     : 'bg-slate-50 text-slate-500 line-through decoration-slate-400 ring-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:ring-slate-700'
                 }`}
               >
-                <span aria-hidden>{ok ? '✓' : '✗'}</span>
-                <span aria-hidden>{m.icon}</span>
+                {ok ? <Check className="size-3.5" strokeWidth={2.25} aria-hidden /> : <X className="size-3.5" strokeWidth={2} aria-hidden />}
+                <IconBadge icon={m.icon} size="xs" />
                 {m.name}
                 <span className="sr-only">{ok ? ' – נלקח' : ' – לא נלקח'}</span>
               </li>

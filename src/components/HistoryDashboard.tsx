@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { useLocalStorage } from '../hooks/useLocalStorage'
 import type { DayPlan, Ingredient, UserProfile } from '../types'
-import { CATEGORY_LABELS, RANGE_LABELS, rangeDates, type HistoryCategory, type HistoryRange } from '../utils/history'
+import { CATEGORY_ICONS, CATEGORY_LABELS, RANGE_LABELS, rangeDates, type HistoryCategory, type HistoryRange } from '../utils/history'
 import { CUP_SIZES_KEY, DEFAULT_CUP_SIZES, DEFAULT_DRINK_GOALS, DEFAULT_SMOKE_LIMITS, DRINK_GOALS_KEY, DRINKS_KEY, SMOKE_LIMITS_KEY, SMOKING_KEY } from '../utils/trackers'
 import type { CupSizes, DailyLog, DrinkGoals, SmokeLimits } from '../utils/trackers'
 import { JOURNAL_KEY, readJournal } from '../utils/journal'
 import { MED_LOG_KEY, MEDS_KEY, adherence, readLog, readMeds } from '../utils/meds'
+import { Glyph } from './IconBadge'
+import FoodStatsSummary from './FoodStatsSummary'
 import HistoryLog from './HistoryLog'
 import JournalLog from './JournalLog'
 import HistorySeries from './HistorySeries'
@@ -58,7 +60,7 @@ export default function HistoryDashboard({ today, plans, getDay, ingredients, pr
       <div role="tablist" aria-label="קטגוריה" className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 sm:grid-cols-5 dark:bg-slate-800">
         {(Object.keys(CATEGORY_LABELS) as HistoryCategory[]).map((c) => (
           <button key={c} type="button" role="tab" aria-selected={category === c} onClick={() => setCategory(c)} className={`${PILL} last:col-span-2 sm:last:col-span-1 ${category === c ? ON : OFF}`}>
-            {CATEGORY_LABELS[c]}
+            <span className="inline-flex items-center gap-1.5"><Glyph icon={CATEGORY_ICONS[c]} className="size-4" toned={category !== c} />{CATEGORY_LABELS[c]}</span>
           </button>
         ))}
       </div>
@@ -80,7 +82,7 @@ export default function HistoryDashboard({ today, plans, getDay, ingredients, pr
         </>
       ) : category === 'meds' ? (
         <>
-          <MiniBarChart title="היענות יומית" icon="💊" unit="נלקחו" color="emerald" dates={dates} values={medDays.map((a) => a.done)} totals={medDays.map((a) => a.total)} />
+          <MiniBarChart title="היענות יומית" icon="pill" unit="נלקחו" color="emerald" dates={dates} values={medDays.map((a) => a.done)} totals={medDays.map((a) => a.total)} />
           <p className="flex gap-3 text-xs text-slate-500 dark:text-slate-400">
             <span><span aria-hidden className="inline-block size-2.5 rounded-sm bg-emerald-500" /> נלקחו</span>
             <span><span aria-hidden className="inline-block size-2.5 rounded-sm bg-slate-200 dark:bg-slate-700" /> מתוכננים</span>
@@ -89,6 +91,7 @@ export default function HistoryDashboard({ today, plans, getDay, ingredients, pr
         </>
       ) : (
         <>
+          {category === 'food' && <FoodStatsSummary dates={dates} getDay={getDay} ingredients={ingredients} profile={profile} />}
           <div className="grid gap-3 md:grid-cols-2">
             <HistorySeries category={category} dates={dates} getDay={getDay} ingredients={ingredients} profile={profile} drinks={drinks} smoking={smoking} goals={goals} cups={cups} limits={limits} />
           </div>

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { DEFAULT_SMOKE_LIMITS, limitOf, MAX_COUNT, SMOKES, snap, stepOf, type SmokeLimits } from '../utils/trackers'
+import { Glyph } from './IconBadge'
 
 interface Props {
   limits: SmokeLimits
@@ -28,7 +29,7 @@ export default function SmokeLimitsForm({ limits, onSave, onCancel }: Props) {
       <div className="flex flex-wrap gap-3">
         {SMOKES.map((s) => (
           <label key={s.key} className="flex flex-col gap-0.5 text-xs text-slate-600 dark:text-slate-300">
-            {s.icon} {s.label}
+            <span className="inline-flex items-center gap-1"><Glyph icon={s.icon} className="size-4" /> {s.label}</span>
             <input
               type="number"
               inputMode={stepOf(s.key) < 1 ? 'decimal' : 'numeric'}

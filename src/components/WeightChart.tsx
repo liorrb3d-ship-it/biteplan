@@ -1,3 +1,4 @@
+import { Scale } from 'lucide-react'
 import { useState } from 'react'
 import { formatDay } from '../utils/dates'
 import { formatKg, type Journal } from '../utils/journal'
@@ -22,8 +23,8 @@ export default function WeightChart({ dates, journal }: { dates: string[]; journ
   return (
     <figure className={CARD}>
       <figcaption className="flex flex-wrap items-baseline justify-between gap-x-2 text-sm">
-        <span className="font-semibold">
-          <span aria-hidden>⚖️</span> משקל
+        <span className="inline-flex items-center gap-1.5 font-semibold">
+          <Scale className="size-5 text-sky-600 dark:text-sky-400" strokeWidth={1.75} aria-hidden /> משקל
         </span>
         {known.length > 0 && (
           <span className="text-xs text-slate-500 dark:text-slate-400">

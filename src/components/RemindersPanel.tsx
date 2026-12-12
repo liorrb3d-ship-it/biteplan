@@ -1,4 +1,4 @@
-import { CalendarPlus, X } from 'lucide-react'
+import { Bell, CalendarPlus, X } from 'lucide-react'
 import type { useReminders } from '../hooks/useReminders'
 import { activeMedNames } from '../hooks/useReminders'
 import { MEAL_LABELS, MEAL_SLOTS } from '../types'
@@ -81,7 +81,7 @@ export default function RemindersPanel({ config, update, perm, setInApp, onClose
 
           <section className="space-y-1 rounded-xl p-3 ring-1 ring-slate-200 dark:ring-slate-700">
             <label className="flex cursor-pointer items-center justify-between gap-2">
-              <span className="font-semibold">🔔 התראות בתוך האפליקציה</span>
+              <span className="flex items-center gap-1.5 font-semibold"><Bell className="size-4 text-emerald-600 dark:text-emerald-400" strokeWidth={1.75} aria-hidden /> התראות בתוך האפליקציה</span>
               <input type="checkbox" checked={config.inApp} disabled={perm === 'unsupported'} onChange={(e) => setInApp(e.target.checked)} className="size-5 accent-emerald-600" />
             </label>
             <p className="text-xs text-slate-500 dark:text-slate-400">

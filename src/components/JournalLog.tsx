@@ -1,5 +1,8 @@
 import { formatDay } from '../utils/dates'
-import { formatKg, RATINGS, SCALE_FACES, type Journal } from '../utils/journal'
+import { Scale } from 'lucide-react'
+import { formatKg, RATINGS, type Journal } from '../utils/journal'
+import { Glyph } from './IconBadge'
+import ScaleFace from './ScaleFace'
 
 const CARD = 'rounded-2xl bg-white p-3 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700'
 
@@ -13,7 +16,7 @@ export default function JournalLog({ dates, journal }: { dates: string[]; journa
       <li key={date} className={CARD}>
         <h3 className="flex flex-wrap items-baseline justify-between gap-x-2 font-semibold">
           {formatDay(date)}
-          {e.weight !== undefined && <span className="text-sm font-medium text-slate-600 tabular-nums dark:text-slate-300">⚖️ {formatKg(e.weight)}</span>}
+          {e.weight !== undefined && <span className="text-sm font-medium text-slate-600 tabular-nums dark:text-slate-300"><Scale className="me-1 inline size-4 align-[-0.15em] text-sky-600 dark:text-sky-400" strokeWidth={1.75} aria-hidden />{formatKg(e.weight)}</span>}
         </h3>
         {rated.length > 0 && (
           <ul className="mt-2 space-y-1 text-sm">
@@ -21,12 +24,12 @@ export default function JournalLog({ dates, journal }: { dates: string[]; journa
               const v = e.ratings?.[r.key]
               return (
                 <li key={r.key} className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="whitespace-nowrap font-medium">
-                    <span aria-hidden>{r.icon}</span> {r.short}
+                  <span className="inline-flex items-center gap-1 whitespace-nowrap font-medium">
+                    <Glyph icon={r.icon} className="size-4" /> {r.short}
                   </span>
                   {v && (
                     <span className="whitespace-nowrap tabular-nums">
-                      <span aria-hidden>{SCALE_FACES[v - 1]}</span> {v}/5
+                      <ScaleFace value={v} className="size-4" /> {v}/5
                     </span>
                   )}
                   {e.notes?.[r.key] && <span className="text-slate-600 dark:text-slate-300">– {e.notes[r.key]}</span>}

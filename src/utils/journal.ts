@@ -27,14 +27,13 @@ export interface RatingDef {
 }
 
 export const RATINGS: RatingDef[] = [
-  { key: 'nutrition', label: 'איך הייתה התזונה', short: 'תזונה', icon: '🥗', stroke: 'stroke-[#257de0] dark:stroke-[#338ced]', fill: 'fill-[#257de0] dark:fill-[#338ced]' },
-  { key: 'stomach', label: 'איך הבטן', short: 'בטן', icon: '🌿', stroke: 'stroke-[#f47230] dark:stroke-[#e76624]', fill: 'fill-[#f47230] dark:fill-[#e76624]' },
-  { key: 'physical', label: 'מצב פיזי / אנרגיה', short: 'מצב פיזי', icon: '⚡', stroke: 'stroke-[#00b894] dark:stroke-[#00a888]', fill: 'fill-[#00b894] dark:fill-[#00a888]' },
-  { key: 'mood', label: 'תחושה כללית', short: 'תחושה כללית', icon: '💭', stroke: 'stroke-[#f2a600] dark:stroke-[#d28e05]', fill: 'fill-[#f2a600] dark:fill-[#d28e05]' },
+  { key: 'nutrition', label: 'איך הייתה התזונה', short: 'תזונה', icon: 'salad', stroke: 'stroke-[#257de0] dark:stroke-[#338ced]', fill: 'fill-[#257de0] dark:fill-[#338ced]' },
+  { key: 'stomach', label: 'איך הבטן', short: 'בטן', icon: 'herb', stroke: 'stroke-[#f47230] dark:stroke-[#e76624]', fill: 'fill-[#f47230] dark:fill-[#e76624]' },
+  { key: 'physical', label: 'מצב פיזי / אנרגיה', short: 'מצב פיזי', icon: 'zap', stroke: 'stroke-[#00b894] dark:stroke-[#00a888]', fill: 'fill-[#00b894] dark:fill-[#00a888]' },
+  { key: 'mood', label: 'תחושה כללית', short: 'תחושה כללית', icon: 'mood', stroke: 'stroke-[#f2a600] dark:stroke-[#d28e05]', fill: 'fill-[#f2a600] dark:fill-[#d28e05]' },
 ]
 
-/** Scale faces and words for 1..5 (index 0 = 1). */
-export const SCALE_FACES = ['😖', '😕', '😐', '🙂', '😊']
+/** Scale words for 1..5 (index 0 = 1); faces are drawn by ScaleFace. */
 export const SCALE_WORDS = ['גרוע', 'לא טוב', 'בסדר', 'טוב', 'מצוין']
 
 export const MIN_WEIGHT = 20

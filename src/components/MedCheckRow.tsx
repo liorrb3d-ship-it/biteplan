@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react'
 import type { MedItem } from '../utils/meds'
+import IconBadge from './IconBadge'
 
 interface Props {
   item: MedItem
@@ -21,7 +22,7 @@ export default function MedCheckRow({ item, taken, onToggle }: Props) {
           : 'bg-white ring-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:ring-slate-700 dark:hover:bg-slate-800'
       }`}
     >
-      <span aria-hidden className="text-2xl">{item.icon}</span>
+      <IconBadge icon={item.icon} size="md" />
       <span className="min-w-0 flex-1">
         <span className={`block truncate font-semibold ${taken ? 'text-emerald-800 dark:text-emerald-300' : ''}`}>{item.name}</span>
         {item.dose && <span className="block truncate text-xs text-slate-500 dark:text-slate-400">{item.dose}</span>}

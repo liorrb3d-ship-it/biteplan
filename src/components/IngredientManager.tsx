@@ -1,3 +1,4 @@
+import { Popcorn } from 'lucide-react'
 import { Fragment, useState } from 'react'
 import type { IngredientEdit } from '../hooks/useIngredients'
 import { SNACK_CATEGORY, SNACK_LABEL, type ActiveFilters, type Ingredient } from '../types'
@@ -13,7 +14,7 @@ const VIEWS: [View, string][] = [
   ['all', 'הכל'],
   ['inStock', 'במלאי'],
   ['staple', 'קבועים'],
-  ['snacks', `🍿 ${SNACK_LABEL}`],
+  ['snacks', SNACK_LABEL],
 ]
 
 interface Props {
@@ -61,6 +62,7 @@ export default function IngredientManager(props: Props) {
                 aria-pressed={view === v}
                 className={`whitespace-nowrap rounded-md px-2 py-0.5 ${view === v ? 'bg-white dark:bg-slate-600 shadow-sm' : 'text-slate-600 dark:text-slate-300'}`}
               >
+                {v === 'snacks' && <Popcorn className="me-1 inline size-3.5 align-[-0.15em]" strokeWidth={1.75} aria-hidden />}
                 {label}
               </button>
             ))}

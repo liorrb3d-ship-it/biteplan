@@ -1,34 +1,31 @@
 import baseIngredients from '../data/ingredients.json'
 import localRecipes from '../data/recipes.json'
+import { FOOD_ICON_KEYS } from '../icons/registry'
 import { recipeMeals, type Ingredient, type IngredientCategory, type PlannedMeal, type Recipe, type RecipeMeal } from '../types'
 
-export const DEFAULT_ICON = '🍽️'
+export const DEFAULT_ICON = 'plate'
 
 const CATEGORY_ICON: Record<IngredientCategory, string> = {
-  grain: '🌾',
-  dairy: '🧀',
-  protein: '🍗',
-  legume: '🫘',
-  fruit: '🍎',
-  vegetable: '🥬',
-  'nut-seed': '🥜',
-  fat: '🫒',
-  sweetener: '🍯',
-  snack: '🍿',
+  grain: 'grain',
+  dairy: 'cheese',
+  protein: 'chicken',
+  legume: 'beans',
+  fruit: 'apple',
+  vegetable: 'herb',
+  'nut-seed': 'nuts',
+  fat: 'oil',
+  sweetener: 'honey',
+  snack: 'popcorn',
 }
 
-const MEAL_ICON: Record<RecipeMeal, string> = { breakfast: '🍳', lunch: '🍛', dinner: '🥗', snack: '🍎' }
+const MEAL_ICON: Record<RecipeMeal, string> = { breakfast: 'omelet', lunch: 'pot', dinner: 'salad', snack: 'apple' }
 
 /** Icons of the built-in data, used for older edited copies and planned meals saved without one. */
 const BUILTIN_RECIPE = new Map((localRecipes as Recipe[]).map((r) => [r.id, r.icon]))
 const BUILTIN_INGREDIENT = new Map((baseIngredients as Ingredient[]).map((i) => [i.id, i.icon]))
 
-/** Curated choices for the icon picker. */
-export const ICON_CHOICES = [
-  '🍳', '🥚', '🥣', '🥗', '🍝', '🍛', '🍚', '🍲', '🍗', '🍖', '🥩', '🐟', '🍣', '🥪', '🥙', '🌯', '🍞', '🥯', '🫓', '🥞',
-  '🧀', '🥛', '🍶', '🥤', '🍌', '🍎', '🍏', '🍓', '🫐', '🍊', '🍋', '🥑', '🥕', '🥦', '🍅', '🥔', '🌽', '🫑', '🥬', '🧅',
-  '🫘', '🥜', '🌰', '🍯', '🍪', '🍫', '💧', '☕', '🍵', '🧃',
-]
+/** Themed food icons offered by the icon picker. */
+export const ICON_CHOICES = FOOD_ICON_KEYS
 
 export const ingredientIcon = (i: Pick<Ingredient, 'id' | 'icon' | 'category'>) =>
   i.icon || BUILTIN_INGREDIENT.get(i.id) || CATEGORY_ICON[i.category] || DEFAULT_ICON
@@ -44,12 +41,4 @@ export function mealIcon(meal: PlannedMeal, recipes: Recipe[] = [], ingredients:
   const ing = id ? ingredients.find((i) => i.id === id) : undefined
   if (ing) return ingredientIcon(ing)
   return meal.icon || (meal.recipeId && BUILTIN_RECIPE.get(meal.recipeId)) || (id && BUILTIN_INGREDIENT.get(id)) || DEFAULT_ICON
-}
-
-/** First visible character (emoji) of typed text, or '' when blank. */
-export function firstGlyph(text: string) {
-  const t = text.trim()
-  if (!t) return ''
-  for (const s of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(t)) return s.segment
-  return ''
 }

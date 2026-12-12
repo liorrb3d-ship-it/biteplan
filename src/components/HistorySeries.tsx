@@ -1,4 +1,4 @@
-import type { DayPlan, Ingredient, UserProfile } from '../types'
+import { DEFAULT_PROFILE, type DayPlan, type Ingredient, type UserProfile } from '../types'
 import { dayTotals } from '../utils/calculations'
 import type { HistoryCategory } from '../utils/history'
 import { DRINKS, SMOKES, countOf, cupOf, formatVolume, goalOf, limitOf, type CupSizes, type DailyLog, type DrinkGoals, type SmokeLimits } from '../utils/trackers'
@@ -21,12 +21,13 @@ interface Props {
 /** The charts for one history category, one small chart per measure. */
 export default function HistorySeries({ category, dates, getDay, ingredients, profile, drinks, smoking, goals, cups, limits }: Props) {
   if (category === 'food') {
-    const totals = dates.map((d) => dayTotals(getDay(d), ingredients))
+    // Only meals marked "היה טעים" count; planned but un-eaten items are left out.
+    const totals = dates.map((d) => dayTotals(getDay(d), ingredients, true))
     return (
       <>
-        <MiniBarChart title="חלבון" icon="💪" unit="ג'" color="emerald" dates={dates} values={totals.map((t) => t.protein)} goal={profile.proteinTarget} />
-        <MiniBarChart title="פחמימות" icon="🍚" unit="ג'" color="amber" dates={dates} values={totals.map((t) => t.carbs)} goal={profile.carbsTarget} />
-        <MiniBarChart title="קלוריות" icon="🔥" unit='קק"ל' color="sky" dates={dates} values={totals.map((t) => t.calories)} />
+        <MiniBarChart title="חלבון (נאכל)" icon="dumbbell" unit="ג'" color="emerald" dates={dates} values={totals.map((t) => t.protein)} goal={profile.proteinTarget} skipEmpty />
+        <MiniBarChart title="פחמימות (נאכל)" icon="grain" unit="ג'" color="amber" dates={dates} values={totals.map((t) => t.carbs)} goal={profile.carbsTarget ?? DEFAULT_PROFILE.carbsTarget} skipEmpty />
+        <MiniBarChart title="קלוריות (נאכל)" icon="flame" unit='קק"ל' color="sky" dates={dates} values={totals.map((t) => t.calories)} skipEmpty />
       </>
     )
   }

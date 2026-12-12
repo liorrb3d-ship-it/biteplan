@@ -72,9 +72,14 @@ export function mealNutrition(meal: PlannedMeal, ingredients: Ingredient[]): Nut
   return meal.nutrition ?? totalFor(meal.items ?? [], ingredients)
 }
 
-/** Nutrition of a whole planned day. */
-export function dayTotals(day: DayPlan, ingredients: Ingredient[]): Nutrition {
-  return sumNutrition(Object.values(day.meals).flat().map((m) => mealNutrition(m, ingredients)))
+/** Nutrition of a whole planned day; `eatenOnly` counts just the meals marked "היה טעים". */
+export function dayTotals(day: DayPlan, ingredients: Ingredient[], eatenOnly = false): Nutrition {
+  return mealsTotal(Object.values(day.meals).flat(), ingredients, eatenOnly)
+}
+
+/** Nutrition of a list of planned meals (one slot, or a whole day). */
+export function mealsTotal(meals: PlannedMeal[], ingredients: Ingredient[], eatenOnly = false): Nutrition {
+  return sumNutrition(meals.filter((m) => !eatenOnly || m.eaten).map((m) => mealNutrition(m, ingredients)))
 }
 
 /** Per-serving nutrition of a recipe: manual values win over ingredient totals. */

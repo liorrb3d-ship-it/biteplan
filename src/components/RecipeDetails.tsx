@@ -4,6 +4,7 @@ import type { ActiveFilters, DietTag, Ingredient, Recipe } from '../types'
 import { recipeNutrition } from '../utils/calculations'
 import { ingredientIcon, recipeIcon } from '../utils/icons'
 import { formatAmount } from '../utils/units'
+import IconBadge from './IconBadge'
 
 /** Badge labels on recipe cards. */
 const BADGES: Record<DietTag, string> = {
@@ -60,7 +61,7 @@ export default function RecipeDetails({ recipe, ingredients, filters, actions, s
 
       {/* 3. Title, macros, ingredients */}
       <h3 className="font-semibold">
-        <span aria-hidden className="me-1">{recipeIcon(recipe)}</span>
+        <IconBadge icon={recipeIcon(recipe)} size="md" className="me-2 align-middle" />
         {recipe.title}
       </h3>
       <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
@@ -78,7 +79,7 @@ export default function RecipeDetails({ recipe, ingredients, filters, actions, s
           const missing = ing && !ing.inStock
           return (
             <li key={it.ingredientId} className={missing ? 'text-amber-700 dark:text-amber-300' : ''}>
-              {ing && <span aria-hidden className="me-1">{ingredientIcon(ing)}</span>}
+              {ing && <IconBadge icon={ingredientIcon(ing)} size="xs" className="me-1.5 align-middle" />}
               {ing?.nameHe ?? it.ingredientId} · {formatAmount(ing, it.amount)}
               {missing && ' (לא במלאי)'}
             </li>
